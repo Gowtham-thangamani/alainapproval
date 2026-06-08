@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Al Ain Approval Admin</title>
+
+    <!-- Google Analytics GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RE90M6GF4S"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RE90M6GF4S');
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-style.css">
+    <link rel="icon" type="image/png" href="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6c77e9f-06a6-42fb-aad1-d159ed82d16e.png">
+    <link rel="apple-touch-icon" href="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6c77e9f-06a6-42fb-aad1-d159ed82d16e.png">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="admin-logo">
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6c77e9f-06a6-42fb-aad1-d159ed82d16e.png" alt="Logo" class="sidebar-logo">
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="messages.html">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                        <span class="badge">12</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog-manager.html">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog Posts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="services-manager.html">
+                        <i class="fas fa-concierge-bell"></i>
+                        <span>Services</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="subscribers.html">
+                        <i class="fas fa-users"></i>
+                        <span>Subscribers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="users.html">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" target="_blank">
+                <i class="fas fa-external-link-alt"></i>
+                <span>View Website</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search settings...">
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-icon" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="profile-dropdown" id="adminProfile">
+                    <div class="profile-toggle">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="profile-name">Admin</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="profile-menu">
+                        <a href="settings.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <hr>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Settings</h1>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Dashboard</a>
+                        <span>/</span>
+                        <span>Settings</span>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Settings Tabs -->
+            <div class="settings-container">
+                <div class="settings-tabs">
+                    <button class="tab-btn active" data-tab="general">
+                        <i class="fas fa-cog"></i>
+                        <span>General</span>
+                    </button>
+                    <button class="tab-btn" data-tab="contact">
+                        <i class="fas fa-address-book"></i>
+                        <span>Contact Info</span>
+                    </button>
+                    <button class="tab-btn" data-tab="social">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Social Media</span>
+                    </button>
+                    <button class="tab-btn" data-tab="email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email Settings</span>
+                    </button>
+                    <button class="tab-btn" data-tab="seo">
+                        <i class="fas fa-search"></i>
+                        <span>SEO Settings</span>
+                    </button>
+                    <button class="tab-btn" data-tab="security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security</span>
+                    </button>
+                    <button class="tab-btn" data-tab="backup">
+                        <i class="fas fa-database"></i>
+                        <span>Backup</span>
+                    </button>
+                </div>
+
+                <div class="settings-content">
+                    <!-- General Settings -->
+                    <div class="tab-content active" id="general">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>General Settings</h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="generalSettingsForm">
+                                    <div class="form-group">
+                                        <label>Site Name</label>
+                                        <input type="text" class="form-control" value="Al Ain Approval Services">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Site Tagline</label>
+                                        <input type="text" class="form-control" value="Your Trusted Government Transaction Partner">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Default Language</label>
+                                            <select class="form-select">
+                                                <option value="en" selected>English</option>
+                                                <option value="ar">العربية (Arabic)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Timezone</label>
+                                            <select class="form-select">
+                                                <option value="Asia/Dubai" selected>Dubai (GMT+4)</option>
+                                                <option value="Asia/Abu_Dhabi">Abu Dhabi (GMT+4)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Site Logo</label>
+                                        <div class="logo-upload">
+                                            <div class="current-logo">
+                                                <i class="fas fa-building"></i>
+                                                <span>Al Ain Approval</span>
+                                            </div>
+                                            <button type="button" class="btn btn-outline btn-sm">
+                                                <i class="fas fa-upload"></i> Change Logo
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Favicon</label>
+                                        <div class="favicon-upload">
+                                            <div class="current-favicon">
+                                                <i class="fas fa-building"></i>
+                                            </div>
+                                            <button type="button" class="btn btn-outline btn-sm">
+                                                <i class="fas fa-upload"></i> Change Favicon
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Working Hours</label>
+                                        <div class="working-hours">
+                                            <div class="hours-row">
+                                                <span>Monday - Friday:</span>
+                                                <input type="text" class="form-control" value="8:00 AM - 6:00 PM">
+                                            </div>
+                                            <div class="hours-row">
+                                                <span>Saturday:</span>
+                                                <input type="text" class="form-control" value="Closed">
+                                            </div>
+                                            <div class="hours-row">
+                                                <span>Sunday:</span>
+                                                <input type="text" class="form-control" value="Closed">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary">Reset</button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info Settings -->
+                    <div class="tab-content" id="contact">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Contact Information</h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="contactSettingsForm">
+                                    <div class="form-group">
+                                        <label>Office Address (English)</label>
+                                        <textarea class="form-control" rows="2">Al Ain Business Center, Near Al Jimi Mall, Al Ain, Abu Dhabi, UAE</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Office Address (Arabic)</label>
+                                        <textarea class="form-control" rows="2" dir="rtl">مركز العين للأعمال، بالقرب من الجيمي مول، العين، أبوظبي، الإمارات</textarea>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Primary Phone</label>
+                                            <input type="text" class="form-control" value="+971 3 123 4567">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Secondary Phone</label>
+                                            <input type="text" class="form-control" value="+971 50 123 4567">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>WhatsApp Number</label>
+                                            <input type="text" class="form-control" value="+971501234567">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Fax Number</label>
+                                            <input type="text" class="form-control" value="+971 3 123 4568">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Primary Email</label>
+                                            <input type="email" class="form-control" value="info@alainapproval.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Support Email</label>
+                                            <input type="email" class="form-control" value="support@alainapproval.com">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Google Maps Embed URL</label>
+                                        <input type="text" class="form-control" value="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631..." placeholder="Paste Google Maps embed URL">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Latitude</label>
+                                            <input type="text" class="form-control" value="24.2075">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Longitude</label>
+                                            <input type="text" class="form-control" value="55.7447">
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary">Reset</button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Settings -->
+                    <div class="tab-content" id="social">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Social Media Links</h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="socialSettingsForm">
+                                    <div class="social-input">
+                                        <div class="social-icon facebook">
+                                            <i class="fab fa-facebook-f"></i>
+                                        </div>
+                                        <input type="url" class="form-control" placeholder="Facebook Page URL" value="https://facebook.com/alainapproval">
+                                    </div>
+                                    <div class="social-input">
+                                        <div class="social-icon twitter">
+                                            <i class="fab fa-x-twitter"></i>
+                                        </div>
+                                        <input type="url" class="form-control" placeholder="X (Twitter) Profile URL" value="https://twitter.com/alainapproval">
+                                    </div>
+                                    <div class="social-input">
+                                        <div class="social-icon instagram">
+                                            <i class="fab fa-instagram"></i>
+                                        </div>
+                                        <input type="url" class="form-control" placeholder="Instagram Profile URL" value="https://instagram.com/alainapproval">
+                                    </div>
+                                    <div class="social-input">
+                                        <div class="social-icon linkedin">
+                                            <i class="fab fa-linkedin-in"></i>
+                                        </div>
+                                        <input type="url" class="form-control" placeholder="LinkedIn Page URL" value="https://linkedin.com/company/alainapproval">
+                                    </div>
+                                    <div class="social-input">
+                                        <div class="social-icon youtube">
+                                            <i class="fab fa-youtube"></i>
+                                        </div>
+                                        <input type="url" class="form-control" placeholder="YouTube Channel URL" value="">
+                                    </div>
+                                    <div class="social-input">
+                                        <div class="social-icon tiktok">
+                                            <i class="fab fa-tiktok"></i>
+                                        </div>
+                                        <input type="url" class="form-control" placeholder="TikTok Profile URL" value="">
+                                    </div>
+                                    <div class="social-input">
+                                        <div class="social-icon snapchat">
+                                            <i class="fab fa-snapchat-ghost"></i>
+                                        </div>
+                                        <input type="url" class="form-control" placeholder="Snapchat Username" value="">
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary">Reset</button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Settings -->
+                    <div class="tab-content" id="email">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Email Configuration</h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="emailSettingsForm">
+                                    <div class="form-group">
+                                        <label>SMTP Host</label>
+                                        <input type="text" class="form-control" placeholder="smtp.example.com" value="smtp.gmail.com">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>SMTP Port</label>
+                                            <input type="number" class="form-control" value="587">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Encryption</label>
+                                            <select class="form-select">
+                                                <option value="tls" selected>TLS</option>
+                                                <option value="ssl">SSL</option>
+                                                <option value="none">None</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>SMTP Username</label>
+                                            <input type="text" class="form-control" value="noreply@alainapproval.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>SMTP Password</label>
+                                            <input type="password" class="form-control" value="••••••••••••">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>From Name</label>
+                                            <input type="text" class="form-control" value="Al Ain Approval Services">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>From Email</label>
+                                            <input type="email" class="form-control" value="noreply@alainapproval.com">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Send welcome email to new subscribers</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Send notification on new contact form submission</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-outline" onclick="testEmail()">
+                                            <i class="fas fa-paper-plane"></i> Send Test Email
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SEO Settings -->
+                    <div class="tab-content" id="seo">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>SEO Settings</h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="seoSettingsForm">
+                                    <div class="form-group">
+                                        <label>Default Meta Title</label>
+                                        <input type="text" class="form-control" value="Al Ain Approval Services | Government Transaction Experts in UAE">
+                                        <small>Recommended: 50-60 characters</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Default Meta Description</label>
+                                        <textarea class="form-control" rows="3">Professional government transaction services in Al Ain, UAE. Trade license, visa processing, Emirates ID, document attestation & PRO services. Fast, reliable & affordable.</textarea>
+                                        <small>Recommended: 150-160 characters</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Default Meta Keywords</label>
+                                        <textarea class="form-control" rows="2">Al Ain services, UAE business setup, visa processing, trade license, Emirates ID, document attestation, PRO services, government transactions</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Google Analytics ID</label>
+                                        <input type="text" class="form-control" placeholder="G-XXXXXXXXXX" value="G-RE90M6GF4S">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Google Tag Manager ID</label>
+                                        <input type="text" class="form-control" placeholder="GTM-XXXXXXX" value="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Facebook Pixel ID</label>
+                                        <input type="text" class="form-control" placeholder="XXXXXXXXXXXXXXX" value="">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Default OG Image</label>
+                                        <div class="og-image-upload">
+                                            <div class="og-preview">
+                                                <i class="fas fa-image"></i>
+                                                <span>1200 x 630 recommended</span>
+                                            </div>
+                                            <button type="button" class="btn btn-outline btn-sm">
+                                                <i class="fas fa-upload"></i> Upload Image
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Enable XML Sitemap</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Enable robots.txt</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary">Reset</button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="tab-content" id="security">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Security Settings</h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="securitySettingsForm">
+                                    <div class="security-section">
+                                        <h3><i class="fas fa-lock"></i> Password Policy</h3>
+                                        <div class="form-group">
+                                            <label>Minimum Password Length</label>
+                                            <input type="number" class="form-control" value="8" min="6" max="32">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span>Require uppercase letters</span>
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span>Require numbers</span>
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span>Require special characters</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="security-section">
+                                        <h3><i class="fas fa-shield-alt"></i> Login Security</h3>
+                                        <div class="form-group">
+                                            <label>Max Login Attempts</label>
+                                            <input type="number" class="form-control" value="5" min="3" max="10">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Lockout Duration (minutes)</label>
+                                            <input type="number" class="form-control" value="30" min="5" max="1440">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span>Enable Two-Factor Authentication</span>
+                                            </label>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span>Enable reCAPTCHA on login</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="security-section">
+                                        <h3><i class="fas fa-user-shield"></i> Session Settings</h3>
+                                        <div class="form-group">
+                                            <label>Session Timeout (minutes)</label>
+                                            <input type="number" class="form-control" value="60" min="15" max="1440">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" checked>
+                                                <span>Force logout on browser close</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary">Reset</button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backup Settings -->
+                    <div class="tab-content" id="backup">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>Backup & Restore</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="backup-section">
+                                    <h3><i class="fas fa-download"></i> Create Backup</h3>
+                                    <p>Create a complete backup of your website data including posts, services, messages, and settings.</p>
+                                    <div class="backup-options">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Include blog posts</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Include services</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Include messages</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Include subscribers</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" checked>
+                                            <span>Include settings</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox">
+                                            <span>Include media files</span>
+                                        </label>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="createBackup()">
+                                        <i class="fas fa-download"></i> Create Backup Now
+                                    </button>
+                                </div>
+
+                                <div class="backup-section">
+                                    <h3><i class="fas fa-clock"></i> Automatic Backups</h3>
+                                    <div class="form-group">
+                                        <label>Backup Frequency</label>
+                                        <select class="form-select">
+                                            <option value="daily">Daily</option>
+                                            <option value="weekly" selected>Weekly</option>
+                                            <option value="monthly">Monthly</option>
+                                            <option value="never">Never</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Keep Backups For</label>
+                                        <select class="form-select">
+                                            <option value="7">7 days</option>
+                                            <option value="30" selected>30 days</option>
+                                            <option value="90">90 days</option>
+                                            <option value="365">1 year</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="backup-section">
+                                    <h3><i class="fas fa-history"></i> Backup History</h3>
+                                    <div class="backup-list">
+                                        <div class="backup-item">
+                                            <div class="backup-info">
+                                                <i class="fas fa-file-archive"></i>
+                                                <div>
+                                                    <strong>backup_2026-01-14_auto.zip</strong>
+                                                    <small>Jan 14, 2026, 3:00 AM • 45.2 MB</small>
+                                                </div>
+                                            </div>
+                                            <div class="backup-actions">
+                                                <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i> Download</button>
+                                                <button class="btn btn-outline btn-sm"><i class="fas fa-undo"></i> Restore</button>
+                                                <button class="btn btn-outline btn-sm danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="backup-item">
+                                            <div class="backup-info">
+                                                <i class="fas fa-file-archive"></i>
+                                                <div>
+                                                    <strong>backup_2026-01-07_auto.zip</strong>
+                                                    <small>Jan 7, 2026, 3:00 AM • 44.8 MB</small>
+                                                </div>
+                                            </div>
+                                            <div class="backup-actions">
+                                                <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i> Download</button>
+                                                <button class="btn btn-outline btn-sm"><i class="fas fa-undo"></i> Restore</button>
+                                                <button class="btn btn-outline btn-sm danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="backup-item">
+                                            <div class="backup-info">
+                                                <i class="fas fa-file-archive"></i>
+                                                <div>
+                                                    <strong>backup_2025-12-31_manual.zip</strong>
+                                                    <small>Dec 31, 2025, 11:45 PM • 43.5 MB</small>
+                                                </div>
+                                            </div>
+                                            <div class="backup-actions">
+                                                <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i> Download</button>
+                                                <button class="btn btn-outline btn-sm"><i class="fas fa-undo"></i> Restore</button>
+                                                <button class="btn btn-outline btn-sm danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="backup-section">
+                                    <h3><i class="fas fa-upload"></i> Restore from File</h3>
+                                    <p>Upload a backup file to restore your website data.</p>
+                                    <div class="file-upload-area">
+                                        <input type="file" id="restoreFile" accept=".zip">
+                                        <label for="restoreFile">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <span>Click to upload or drag and drop</span>
+                                            <small>ZIP file only</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check authentication
+        if (!sessionStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+
+        // Sidebar toggle
+        document.getElementById('sidebarToggle')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.querySelector('.main-content').classList.toggle('expanded');
+        });
+
+        document.getElementById('mobileToggle')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+
+                // Update buttons
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                // Update content
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Form submissions
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Settings saved successfully!');
+            });
+        });
+
+        // Test email
+        function testEmail() {
+            alert('Test email sent! Please check your inbox.');
+        }
+
+        // Create backup
+        function createBackup() {
+            alert('Creating backup... This may take a few minutes.');
+        }
+
+        // Logout function
+        document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.removeItem('adminLoggedIn');
+            window.location.href = 'index.html';
+        });
+
+        // Profile dropdown
+        document.querySelector('.profile-toggle')?.addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('adminProfile').classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#adminProfile')) {
+                document.getElementById('adminProfile')?.classList.remove('active');
+            }
+        });
+    </script>
+
+    <style>
+        /* Settings page styles */
+        .settings-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+
+        .settings-tabs {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #64748b;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .tab-btn:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #CE1126 0%, #a60d1e 100%);
+            color: white;
+        }
+
+        .tab-btn i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .settings-content {
+            flex: 1;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .logo-upload,
+        .favicon-upload,
+        .og-image-upload {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .current-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #CE1126;
+        }
+
+        .current-logo i {
+            font-size: 32px;
+        }
+
+        .current-favicon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #CE1126 0%, #FDD835 100%);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .og-preview {
+            width: 120px;
+            height: 63px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+        }
+
+        .og-preview i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .og-preview span {
+            font-size: 10px;
+        }
+
+        .working-hours {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .hours-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hours-row span {
+            width: 150px;
+            color: #64748b;
+        }
+
+        .hours-row input {
+            flex: 1;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .social-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .social-icon.facebook { background: #1877f2; }
+        .social-icon.twitter { background: #000; }
+        .social-icon.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-icon.linkedin { background: #0a66c2; }
+        .social-icon.youtube { background: #ff0000; }
+        .social-icon.tiktok { background: #000; }
+        .social-icon.snapchat { background: #fffc00; color: #000; }
+
+        .social-input input {
+            flex: 1;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            width: 18px;
+            height: 18px;
+            accent-color: #CE1126;
+        }
+
+        .security-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .security-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .security-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .security-section h3 i {
+            color: #CE1126;
+        }
+
+        .backup-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .backup-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .backup-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        .backup-section h3 i {
+            color: #CE1126;
+        }
+
+        .backup-section > p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .backup-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .backup-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .backup-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .backup-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .backup-info > i {
+            font-size: 24px;
+            color: #CE1126;
+        }
+
+        .backup-info strong {
+            display: block;
+            color: #1e293b;
+        }
+
+        .backup-info small {
+            color: #64748b;
+        }
+
+        .backup-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .file-upload-area {
+            position: relative;
+            border: 2px dashed #e2e8f0;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-area:hover {
+            border-color: #CE1126;
+            background: #fff5f5;
+        }
+
+        .file-upload-area input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-area label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .file-upload-area i {
+            font-size: 40px;
+            color: #CE1126;
+            margin-bottom: 15px;
+        }
+
+        .file-upload-area span {
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .file-upload-area small {
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 992px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-tabs {
+                display: flex;
+                overflow-x: auto;
+                padding: 10px;
+                gap: 5px;
+            }
+
+            .tab-btn {
+                white-space: nowrap;
+                padding: 10px 15px;
+            }
+
+            .tab-btn span {
+                display: none;
+            }
+
+            .tab-btn i {
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .backup-item {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .backup-info {
+                flex-direction: column;
+            }
+
+            .backup-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</body>
+</html>

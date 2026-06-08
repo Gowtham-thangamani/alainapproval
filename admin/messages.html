@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Al Ain Approval Services Admin</title>
+
+    <!-- Google Analytics GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RE90M6GF4S"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RE90M6GF4S');
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6c77e9f-06a6-42fb-aad1-d159ed82d16e.png">
+    <link rel="apple-touch-icon" href="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6c77e9f-06a6-42fb-aad1-d159ed82d16e.png">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="admin-logo">
+                <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6c77e9f-06a6-42fb-aad1-d159ed82d16e.png" alt="Logo" class="sidebar-logo">
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="messages.html">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                        <span class="badge" id="sidebarBadge">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog-manager.html">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog Posts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="services-manager.html">
+                        <i class="fas fa-concierge-bell"></i>
+                        <span>Services</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="subscribers.html">
+                        <i class="fas fa-users"></i>
+                        <span>Subscribers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="users.html">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="../index.html" target="_blank">
+                <i class="fas fa-external-link-alt"></i>
+                <span>View Website</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search messages...">
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-icon" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="profile-dropdown" id="adminProfile">
+                    <div class="profile-toggle">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="profile-name">Admin</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="profile-menu">
+                        <a href="settings.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <hr>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Messages</h1>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html">Dashboard</a>
+                        <span>/</span>
+                        <span>Messages</span>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="markAllRead()">
+                        <i class="fas fa-check-double"></i> Mark All Read
+                    </button>
+                    <button class="btn btn-outline danger" onclick="openModal('deleteAllModal')">
+                        <i class="fas fa-trash"></i> Delete Selected
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalMessagesCount">0</h3>
+                        <p>Total Messages</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-envelope-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="unreadCount">0</h3>
+                        <p>Unread</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-reply"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="repliedCount">0</h3>
+                        <p>Replied</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending Reply</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages List -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>All Messages</h2>
+                    <div class="card-actions">
+                        <select class="filter-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="unread">Unread</option>
+                            <option value="read">Read</option>
+                            <option value="replied">Replied</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                        <select class="filter-select" id="serviceFilter">
+                            <option value="">All Services</option>
+                            <option value="visa">Visa Services</option>
+                            <option value="emirates-id">Emirates ID</option>
+                            <option value="trade-license">Trade License</option>
+                            <option value="pro-services">PRO Services</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select class="filter-select" id="dateFilter">
+                            <option value="">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="messages-list" id="messagesList">
+                    <!-- Messages will be loaded dynamically from localStorage -->
+                </div>
+
+                <div class="table-footer" id="tableFooter">
+                    <div class="showing-info" id="showingInfo">
+                        Showing 0 messages
+                    </div>
+                    <div class="pagination" id="pagination" style="display: none;">
+                        <button class="btn-page" disabled><i class="fas fa-chevron-left"></i></button>
+                        <button class="btn-page active">1</button>
+                        <button class="btn-page"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- View Message Modal -->
+    <div class="modal" id="viewMessageModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Message Details</h3>
+                <button class="modal-close" onclick="closeModal('viewMessageModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="message-detail">
+                    <div class="message-detail-header">
+                        <div class="sender-info">
+                            <div class="sender-avatar">AK</div>
+                            <div class="sender-details">
+                                <h4>Ahmed Al Karim</h4>
+                                <p><i class="fas fa-envelope"></i> ahmed.alkarim@email.com</p>
+                                <p><i class="fas fa-phone"></i> +971 50 123 4567</p>
+                                <p><i class="fas fa-building"></i> Al Karim Trading LLC</p>
+                            </div>
+                        </div>
+                        <div class="message-meta">
+                            <span class="meta-item"><i class="fas fa-calendar"></i> Dec 15, 2024 - 10:30 AM</span>
+                            <span class="meta-item"><i class="fas fa-tag"></i> Visa Services</span>
+                        </div>
+                    </div>
+                    <div class="message-detail-subject">
+                        <strong>Subject:</strong> Inquiry about Family Visa Processing
+                    </div>
+                    <div class="message-detail-body">
+                        <p>Hello,</p>
+                        <p>I would like to inquire about the requirements for sponsoring my family. I have been working in Al Ain for 2 years and recently received a salary increment. My current salary is AED 8,000 per month.</p>
+                        <p>I want to bring my wife and two children (ages 5 and 8) to UAE. Could you please provide me with:</p>
+                        <ul>
+                            <li>List of required documents</li>
+                            <li>Total cost including all government fees</li>
+                            <li>Expected processing time</li>
+                            <li>Whether you can assist with the medical fitness test appointments</li>
+                        </ul>
+                        <p>I have attached my employment contract and salary certificate for your reference.</p>
+                        <p>Looking forward to your response.</p>
+                        <p>Best regards,<br>Ahmed Al Karim</p>
+                    </div>
+                    <div class="message-attachments">
+                        <h5><i class="fas fa-paperclip"></i> Attachments (2)</h5>
+                        <div class="attachment-list">
+                            <a href="#" class="attachment-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Employment_Contract.pdf</span>
+                                <small>245 KB</small>
+                            </a>
+                            <a href="#" class="attachment-item">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>Salary_Certificate.pdf</span>
+                                <small>128 KB</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reply Section -->
+                <div class="reply-section">
+                    <h4><i class="fas fa-reply"></i> Send Reply</h4>
+                    <form id="replyForm">
+                        <div class="form-group">
+                            <label>Reply To</label>
+                            <input type="email" class="form-control" value="ahmed.alkarim@email.com" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" class="form-control" value="Re: Inquiry about Family Visa Processing">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea class="form-control" rows="6" placeholder="Type your reply here..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Attach Files</label>
+                            <input type="file" class="form-control" multiple>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('viewMessageModal')">Close</button>
+                <button class="btn btn-outline" onclick="archiveMessage()">
+                    <i class="fas fa-archive"></i> Archive
+                </button>
+                <button class="btn btn-primary" type="submit" form="replyForm">
+                    <i class="fas fa-paper-plane"></i> Send Reply
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete All Modal -->
+    <div class="modal" id="deleteAllModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <button class="modal-close" onclick="closeModal('deleteAllModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="delete-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Are you sure you want to delete the selected messages? This action cannot be undone.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('deleteAllModal')">Cancel</button>
+                <button class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete Selected
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Additional styles for messages page */
+        .messages-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1.25rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .message-item:hover {
+            background: #f8f9fa;
+        }
+
+        .message-item.unread {
+            background: #f0f7ff;
+        }
+
+        .message-item.unread:hover {
+            background: #e5f1ff;
+        }
+
+        .message-select {
+            margin-right: 1rem;
+            padding-top: 0.25rem;
+        }
+
+        .message-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007A5E, #00a67d);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.25rem;
+            flex-wrap: wrap;
+        }
+
+        .message-header h4 {
+            margin: 0;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .message-service {
+            font-size: 0.75rem;
+            background: #e8f5e9;
+            color: #007A5E;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: #888;
+            margin-left: auto;
+        }
+
+        .message-subject {
+            font-weight: 500;
+            color: #333;
+            margin: 0 0 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .message-item.unread .message-subject {
+            font-weight: 600;
+        }
+
+        .message-preview {
+            color: #666;
+            font-size: 0.875rem;
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .message-status {
+            margin-left: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+
+        .status-dot.unread {
+            background: #007A5E;
+        }
+
+        /* Message Detail Styles */
+        .message-detail {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .message-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .sender-info {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .sender-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007A5E, #00a67d);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .sender-details h4 {
+            margin: 0 0 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .sender-details p {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .sender-details i {
+            width: 20px;
+            color: #007A5E;
+        }
+
+        .message-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: right;
+        }
+
+        .meta-item {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .meta-item i {
+            margin-right: 0.5rem;
+            color: #007A5E;
+        }
+
+        .message-detail-subject {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .message-detail-body {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 6px;
+            line-height: 1.7;
+        }
+
+        .message-detail-body ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .message-detail-body li {
+            margin: 0.5rem 0;
+        }
+
+        .message-attachments {
+            margin-top: 1.5rem;
+        }
+
+        .message-attachments h5 {
+            margin: 0 0 1rem;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .message-attachments h5 i {
+            margin-right: 0.5rem;
+            color: #007A5E;
+        }
+
+        .attachment-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .attachment-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.2s;
+        }
+
+        .attachment-item:hover {
+            border-color: #007A5E;
+            background: #f0f9f7;
+        }
+
+        .attachment-item i {
+            font-size: 1.5rem;
+            color: #dc3545;
+        }
+
+        .attachment-item small {
+            color: #888;
+        }
+
+        .reply-section {
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+
+        .reply-section h4 {
+            margin: 0 0 1rem;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .reply-section h4 i {
+            margin-right: 0.5rem;
+            color: #007A5E;
+        }
+
+        @media (max-width: 768px) {
+            .message-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .message-time {
+                margin-left: 0;
+            }
+
+            .message-detail-header {
+                flex-direction: column;
+            }
+
+            .message-meta {
+                text-align: left;
+            }
+        }
+    </style>
+
+    <script>
+        // Check authentication
+        if (!sessionStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+
+        // Current selected message for viewing
+        let currentMessage = null;
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Get initials from name
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        }
+
+        // Format time ago
+        function timeAgo(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const seconds = Math.floor((now - date) / 1000);
+
+            if (seconds < 60) return 'Just now';
+            if (seconds < 3600) return Math.floor(seconds / 60) + ' min ago';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + ' hours ago';
+            if (seconds < 172800) return 'Yesterday';
+            return Math.floor(seconds / 86400) + ' days ago';
+        }
+
+        // Load messages from localStorage
+        function loadMessages() {
+            const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+            const messagesList = document.getElementById('messagesList');
+
+            // Update stats
+            updateStats(messages);
+
+            // Clear existing messages
+            messagesList.innerHTML = '';
+
+            if (messages.length === 0) {
+                messagesList.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: #888;">
+                        <i class="fas fa-inbox" style="font-size: 64px; margin-bottom: 20px; display: block; color: #ddd;"></i>
+                        <h3 style="color: #666; margin-bottom: 10px;">No Messages Yet</h3>
+                        <p>When visitors submit the contact form on your website, their messages will appear here.</p>
+                    </div>
+                `;
+                document.getElementById('showingInfo').textContent = 'Showing 0 messages';
+                return;
+            }
+
+            // Sort messages by date (newest first)
+            messages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            // Render messages
+            messages.forEach((msg, index) => {
+                const isUnread = msg.status === 'unread';
+                const messageHtml = `
+                    <div class="message-item ${isUnread ? 'unread' : ''}" onclick="viewMessage(${index})">
+                        <div class="message-select">
+                            <input type="checkbox" class="row-checkbox" data-index="${index}" onclick="event.stopPropagation()">
+                        </div>
+                        <div class="message-avatar">
+                            <span>${getInitials(msg.name)}</span>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <h4>${msg.name}</h4>
+                                <span class="message-service">${msg.service}</span>
+                                <span class="message-time">${timeAgo(msg.timestamp)}</span>
+                            </div>
+                            <p class="message-subject">${msg.subject}</p>
+                            <p class="message-preview">${msg.message.substring(0, 100)}${msg.message.length > 100 ? '...' : ''}</p>
+                        </div>
+                        <div class="message-status">
+                            ${isUnread ? '<span class="status-dot unread"></span>' :
+                              msg.status === 'replied' ? '<span class="status-badge replied">Replied</span>' :
+                              '<span class="status-badge pending">Pending</span>'}
+                        </div>
+                    </div>
+                `;
+                messagesList.innerHTML += messageHtml;
+            });
+
+            document.getElementById('showingInfo').textContent = `Showing ${messages.length} message${messages.length !== 1 ? 's' : ''}`;
+        }
+
+        // Update stats
+        function updateStats(messages) {
+            const total = messages.length;
+            const unread = messages.filter(m => m.status === 'unread').length;
+            const replied = messages.filter(m => m.status === 'replied').length;
+            const pending = messages.filter(m => m.status === 'read' || m.status === 'pending').length;
+
+            document.getElementById('totalMessagesCount').textContent = total;
+            document.getElementById('unreadCount').textContent = unread;
+            document.getElementById('repliedCount').textContent = replied;
+            document.getElementById('pendingCount').textContent = pending;
+
+            // Update sidebar badge
+            const badge = document.getElementById('sidebarBadge');
+            if (badge) {
+                badge.textContent = unread;
+                badge.style.display = unread > 0 ? 'inline-flex' : 'none';
+            }
+        }
+
+        // View message details
+        function viewMessage(index) {
+            const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+            messages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            const msg = messages[index];
+
+            if (!msg) return;
+
+            currentMessage = { ...msg, index: index };
+
+            // Mark as read if unread
+            if (msg.status === 'unread') {
+                msg.status = 'read';
+                // Find original index and update
+                const allMessages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                const originalIndex = allMessages.findIndex(m => m.timestamp === msg.timestamp);
+                if (originalIndex !== -1) {
+                    allMessages[originalIndex].status = 'read';
+                    localStorage.setItem('contactMessages', JSON.stringify(allMessages));
+                }
+            }
+
+            // Update modal content
+            const date = new Date(msg.timestamp);
+            const formattedDate = date.toLocaleDateString('en-US', {
+                year: 'numeric', month: 'short', day: 'numeric'
+            }) + ' - ' + date.toLocaleTimeString('en-US', {
+                hour: '2-digit', minute: '2-digit'
+            });
+
+            document.querySelector('.sender-avatar').textContent = getInitials(msg.name);
+            document.querySelector('.sender-details h4').textContent = msg.name;
+            document.querySelector('.sender-details').innerHTML = `
+                <h4>${msg.name}</h4>
+                <p><i class="fas fa-envelope"></i> ${msg.email}</p>
+                <p><i class="fas fa-phone"></i> ${msg.phone}</p>
+                ${msg.company ? `<p><i class="fas fa-building"></i> ${msg.company}</p>` : ''}
+            `;
+            document.querySelector('.meta-item:first-child').innerHTML = `<i class="fas fa-calendar"></i> ${formattedDate}`;
+            document.querySelector('.meta-item:last-child').innerHTML = `<i class="fas fa-tag"></i> ${msg.service}`;
+            document.querySelector('.message-detail-subject').innerHTML = `<strong>Subject:</strong> ${msg.subject}`;
+            document.querySelector('.message-detail-body').innerHTML = `<p>${msg.message.replace(/\n/g, '</p><p>')}</p>`;
+
+            // Update reply form
+            document.querySelector('#replyForm input[type="email"]').value = msg.email;
+            document.querySelector('#replyForm input[type="text"]').value = 'Re: ' + msg.subject;
+
+            // Hide attachments section since contact form doesn't have attachments
+            const attachmentsSection = document.querySelector('.message-attachments');
+            if (attachmentsSection) {
+                attachmentsSection.style.display = 'none';
+            }
+
+            openModal('viewMessageModal');
+            loadMessages(); // Refresh list to show read status
+        }
+
+        // Mark all as read
+        function markAllRead() {
+            const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+            messages.forEach(msg => {
+                if (msg.status === 'unread') {
+                    msg.status = 'read';
+                }
+            });
+            localStorage.setItem('contactMessages', JSON.stringify(messages));
+            loadMessages();
+            alert('All messages marked as read!');
+        }
+
+        // Delete selected messages
+        function deleteSelected() {
+            const checkboxes = document.querySelectorAll('.row-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('Please select messages to delete.');
+                return;
+            }
+
+            if (confirm(`Are you sure you want to delete ${checkboxes.length} message(s)?`)) {
+                const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                messages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                const indicesToDelete = Array.from(checkboxes).map(cb => parseInt(cb.dataset.index));
+                const remainingMessages = messages.filter((_, index) => !indicesToDelete.includes(index));
+
+                localStorage.setItem('contactMessages', JSON.stringify(remainingMessages));
+                loadMessages();
+                closeModal('deleteAllModal');
+                alert('Messages deleted successfully!');
+            }
+        }
+
+        // Archive message
+        function archiveMessage() {
+            if (currentMessage) {
+                const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                const index = messages.findIndex(m => m.timestamp === currentMessage.timestamp);
+                if (index !== -1) {
+                    messages[index].status = 'archived';
+                    localStorage.setItem('contactMessages', JSON.stringify(messages));
+                }
+            }
+            closeModal('viewMessageModal');
+            loadMessages();
+            alert('Message archived successfully!');
+        }
+
+        // Profile dropdown
+        document.querySelector('.profile-toggle').addEventListener('click', function() {
+            document.querySelector('.profile-dropdown').classList.toggle('active');
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.removeItem('adminLoggedIn');
+            window.location.href = 'index.html';
+        });
+
+        // Sidebar toggle
+        document.getElementById('sidebarToggle')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.querySelector('.main-content').classList.toggle('expanded');
+        });
+
+        document.querySelector('.mobile-toggle')?.addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#adminProfile')) {
+                document.getElementById('adminProfile')?.classList.remove('active');
+            }
+        });
+
+        // Delete button handler
+        document.querySelector('.btn.btn-outline.danger')?.addEventListener('click', function() {
+            const checkboxes = document.querySelectorAll('.row-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('Please select messages to delete.');
+                return;
+            }
+            openModal('deleteAllModal');
+        });
+
+        // Confirm delete handler
+        document.querySelector('#deleteAllModal .btn-danger')?.addEventListener('click', deleteSelected);
+
+        // Initialize
+        loadMessages();
+    </script>
+</body>
+</html>

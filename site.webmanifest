@@ -1,0 +1,27 @@
+{
+  "name": "Al Ain Approval Services",
+  "short_name": "Al Ain Approval",
+  "description": "Get fastest Al Ain Municipality, Civil Defense, Environmental, Traffic & Utilities approvals. Expert NOC and permit support for fast, smooth project clearance.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007A5E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6c77e9f-06a6-42fb-aad1-d159ed82d16e.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6c77e9f-06a6-42fb-aad1-d159ed82d16e.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["business", "government"],
+  "lang": "en",
+  "dir": "ltr"
+}

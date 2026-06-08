@@ -1,0 +1,55 @@
+# Robots.txt for Al Ain Approval Services
+# Website: https://www.alainapproval.com
+
+# Allow all search engine crawlers
+User-agent: *
+
+# Allow crawling of all public pages
+Allow: /
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /admin/*
+
+# Allow important files
+Allow: /sitemap.xml
+Allow: /robots.txt
+
+# Crawl-delay (optional - be polite to servers)
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://www.alainapproval.com/sitemap.xml
+
+# Google specific
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+
+# Google Image Bot
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.gif$
+Allow: /*.webp$
+
+# Bing specific
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Crawl-delay: 1
+
+# Social Media Crawlers - Allow for proper previews
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
