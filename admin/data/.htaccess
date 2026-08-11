@@ -1,0 +1,9 @@
+# Block direct web access to raw lead data (messages.json).
+# The admin API (admin/api/*.php) still reads these files from the server filesystem.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

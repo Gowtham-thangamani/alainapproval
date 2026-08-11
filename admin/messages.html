@@ -691,10 +691,52 @@
             return Math.floor(seconds / 86400) + ' days ago';
         }
 
-        // Load messages from localStorage
-        function loadMessages() {
-            const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+        // In-memory copy of the latest messages (server + offline fallback), sorted newest-first
+        let currentMessages = [];
+
+        // Load messages from the server (admin/data/messages.json via API), with localStorage fallback
+        async function loadMessages() {
             const messagesList = document.getElementById('messagesList');
+            let messages = [];
+
+            // 1. Server messages (visible from any device)
+            try {
+                const res = await fetch('api/messages-list.php', { headers: { 'Accept': 'application/json' } });
+                const data = await res.json();
+                if (data && data.success && Array.isArray(data.messages)) {
+                    messages = data.messages;
+                }
+            } catch (e) {
+                console.error('Could not load server messages:', e);
+            }
+
+            // 2. Merge any offline fallback entries saved to this browser when the server was unreachable
+            try {
+                const local = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                const serverIds = new Set(messages.map(m => m.id));
+                local.forEach(m => {
+                    if (!serverIds.has(m.id)) {
+                        messages.push({
+                            id: m.id,
+                            name: m.name || '',
+                            email: m.email || '',
+                            phone: m.phone || '',
+                            company: m.company || '',
+                            service: m.service || '',
+                            subject: m.subject || '',
+                            message: m.message || '',
+                            attachments: m.attachments || [],
+                            status: m.status || 'unread',
+                            timestamp: m.timestamp || new Date().toISOString(),
+                            _local: true
+                        });
+                    }
+                });
+            } catch (e) { /* ignore malformed local data */ }
+
+            // Sort newest first and cache
+            messages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            currentMessages = messages;
 
             // Update stats
             updateStats(messages);
@@ -771,11 +813,8 @@
         }
 
         // View message details
-        function viewMessage(index) {
-            const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
-            messages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            const msg = messages[index];
-
+        async function viewMessage(index) {
+            const msg = currentMessages[index];
             if (!msg) return;
 
             currentMessage = { ...msg, index: index };
@@ -783,12 +822,19 @@
             // Mark as read if unread
             if (msg.status === 'unread') {
                 msg.status = 'read';
-                // Find original index and update
-                const allMessages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
-                const originalIndex = allMessages.findIndex(m => m.timestamp === msg.timestamp);
-                if (originalIndex !== -1) {
-                    allMessages[originalIndex].status = 'read';
-                    localStorage.setItem('contactMessages', JSON.stringify(allMessages));
+                if (msg._local) {
+                    // offline fallback entry - update localStorage
+                    const local = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                    const i = local.findIndex(m => m.id === msg.id);
+                    if (i !== -1) { local[i].status = 'read'; localStorage.setItem('contactMessages', JSON.stringify(local)); }
+                } else {
+                    // server message - persist read status
+                    try {
+                        await fetch('api/messages-update.php', {
+                            method: 'POST',
+                            body: new URLSearchParams({ id: msg.id, status: 'read' })
+                        });
+                    } catch (e) { console.error('Could not update read status:', e); }
                 }
             }
 
@@ -817,10 +863,18 @@
             document.querySelector('#replyForm input[type="email"]').value = msg.email;
             document.querySelector('#replyForm input[type="text"]').value = 'Re: ' + msg.subject;
 
-            // Hide attachments section since contact form doesn't have attachments
+            // Show attachments if the enquiry has any
             const attachmentsSection = document.querySelector('.message-attachments');
             if (attachmentsSection) {
-                attachmentsSection.style.display = 'none';
+                if (msg.attachments && msg.attachments.length) {
+                    attachmentsSection.style.display = '';
+                    attachmentsSection.innerHTML = '<h4 style="margin-bottom:10px;"><i class="fas fa-paperclip"></i> Attachments</h4>' +
+                        msg.attachments.map(a =>
+                            `<a href="${a.url}" target="_blank" rel="noopener" style="display:inline-block;margin:4px 10px 4px 0;padding:6px 12px;background:#f0f0f0;border-radius:6px;color:#333;text-decoration:none;"><i class="fas fa-file"></i> ${a.name}</a>`
+                        ).join('');
+                } else {
+                    attachmentsSection.style.display = 'none';
+                }
             }
 
             openModal('viewMessageModal');
@@ -828,52 +882,80 @@
         }
 
         // Mark all as read
-        function markAllRead() {
-            const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
-            messages.forEach(msg => {
-                if (msg.status === 'unread') {
-                    msg.status = 'read';
-                }
-            });
-            localStorage.setItem('contactMessages', JSON.stringify(messages));
-            loadMessages();
+        async function markAllRead() {
+            try {
+                await fetch('api/messages-update.php', {
+                    method: 'POST',
+                    body: new URLSearchParams({ markAllRead: '1' })
+                });
+            } catch (e) { console.error('Could not mark all read on server:', e); }
+
+            // Also update any offline fallback entries
+            const local = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+            local.forEach(m => { if (m.status === 'unread') m.status = 'read'; });
+            localStorage.setItem('contactMessages', JSON.stringify(local));
+
+            await loadMessages();
             alert('All messages marked as read!');
         }
 
         // Delete selected messages
-        function deleteSelected() {
+        async function deleteSelected() {
             const checkboxes = document.querySelectorAll('.row-checkbox:checked');
             if (checkboxes.length === 0) {
                 alert('Please select messages to delete.');
                 return;
             }
 
-            if (confirm(`Are you sure you want to delete ${checkboxes.length} message(s)?`)) {
-                const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
-                messages.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            if (!confirm(`Are you sure you want to delete ${checkboxes.length} message(s)?`)) return;
 
-                const indicesToDelete = Array.from(checkboxes).map(cb => parseInt(cb.dataset.index));
-                const remainingMessages = messages.filter((_, index) => !indicesToDelete.includes(index));
+            const selected = Array.from(checkboxes)
+                .map(cb => currentMessages[parseInt(cb.dataset.index)])
+                .filter(Boolean);
 
-                localStorage.setItem('contactMessages', JSON.stringify(remainingMessages));
-                loadMessages();
-                closeModal('deleteAllModal');
-                alert('Messages deleted successfully!');
+            const serverIds = selected.filter(m => !m._local).map(m => m.id);
+            const localIds = selected.filter(m => m._local).map(m => m.id);
+
+            // Delete server messages
+            if (serverIds.length) {
+                try {
+                    await fetch('api/messages-delete.php', {
+                        method: 'POST',
+                        body: new URLSearchParams({ ids: serverIds.join(',') })
+                    });
+                } catch (e) { console.error('Could not delete server messages:', e); }
             }
+
+            // Delete offline fallback entries
+            if (localIds.length) {
+                const local = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                const remaining = local.filter(m => !localIds.includes(m.id));
+                localStorage.setItem('contactMessages', JSON.stringify(remaining));
+            }
+
+            await loadMessages();
+            closeModal('deleteAllModal');
+            alert('Messages deleted successfully!');
         }
 
         // Archive message
-        function archiveMessage() {
+        async function archiveMessage() {
             if (currentMessage) {
-                const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
-                const index = messages.findIndex(m => m.timestamp === currentMessage.timestamp);
-                if (index !== -1) {
-                    messages[index].status = 'archived';
-                    localStorage.setItem('contactMessages', JSON.stringify(messages));
+                if (currentMessage._local) {
+                    const local = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                    const i = local.findIndex(m => m.id === currentMessage.id);
+                    if (i !== -1) { local[i].status = 'archived'; localStorage.setItem('contactMessages', JSON.stringify(local)); }
+                } else {
+                    try {
+                        await fetch('api/messages-update.php', {
+                            method: 'POST',
+                            body: new URLSearchParams({ id: currentMessage.id, status: 'archived' })
+                        });
+                    } catch (e) { console.error('Could not archive on server:', e); }
                 }
             }
             closeModal('viewMessageModal');
-            loadMessages();
+            await loadMessages();
             alert('Message archived successfully!');
         }
 

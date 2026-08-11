@@ -369,27 +369,90 @@ function handleLogin(e) {
     return false;
 }
 
-function submitApplication(e) {
+async function submitApplication(e) {
     e.preventDefault();
     const form = e.target;
-    const formData = new FormData(form);
-    
-    // Validate form
-    let isValid = true;
-    formData.forEach((value, key) => {
-        if (!value.trim()) {
-            isValid = false;
-        }
-    });
-    
-    if (!isValid) {
+
+    const serviceEl = form.querySelector('[name="service"]');
+    const service = serviceEl && serviceEl.options
+        ? serviceEl.options[serviceEl.selectedIndex].text
+        : (serviceEl ? serviceEl.value : '');
+    const name = (form.querySelector('[name="name"]')?.value || '').trim();
+    const email = (form.querySelector('[name="email"]')?.value || '').trim();
+    const phone = (form.querySelector('[name="phone"]')?.value || '').trim();
+    const details = (form.querySelector('[name="details"]')?.value || '').trim();
+
+    // Validate required fields
+    if (!name || !email || !phone || !serviceEl || !serviceEl.value) {
         showAlert('Please fill in all required fields.', 'error');
         return false;
     }
-    
-    showAlert('Application submitted successfully! Our team will contact you within 2 hours.', 'success');
-    closeModal('applicationModal');
-    form.reset();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showAlert('Please enter a valid email address.', 'error');
+        return false;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) { submitBtn.innerHTML = 'Submitting...'; submitBtn.disabled = true; }
+
+    const message = details || ('Application request for: ' + service);
+
+    const payload = new URLSearchParams({
+        name: name,
+        email: email,
+        phone: phone,
+        service: service,
+        subject: 'Application - ' + service,
+        message: message
+    });
+
+    // Keep a local copy so the admin panel on THIS device still lists the application
+    const saveLocally = () => {
+        const newMessage = {
+            id: Date.now(),
+            name: name,
+            email: email,
+            phone: phone,
+            company: '',
+            service: service,
+            subject: 'Application - ' + service,
+            message: message,
+            newsletter: false,
+            status: 'unread',
+            timestamp: new Date().toISOString()
+        };
+        const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+        messages.unshift(newMessage);
+        localStorage.setItem('contactMessages', JSON.stringify(messages));
+    };
+
+    try {
+        // Send to the server (emails admin + confirmation to the applicant)
+        const response = await fetch('contact-handler.php', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: payload
+        });
+        const result = await response.json();
+
+        if (result.success) {
+            // Enquiry is stored on the server; no local copy needed on success
+            showAlert(result.message || 'Application submitted successfully! Our team will contact you within 2 hours.', 'success');
+            closeModal('applicationModal');
+            form.reset();
+        } else {
+            showAlert(result.message || 'Something went wrong. Please try again.', 'error');
+        }
+    } catch (error) {
+        console.error('Application submission error:', error);
+        // Network/hosting issue - keep a local copy so the application isn't lost on this device
+        saveLocally();
+        showAlert('We could not reach the server. Please call or WhatsApp us so we do not miss your application.', 'error');
+    } finally {
+        if (submitBtn) { submitBtn.innerHTML = originalBtnText; submitBtn.disabled = false; }
+    }
     return false;
 }
 
@@ -557,7 +620,7 @@ function getBotResponse(message) {
         return "Our Environmental Approval services include EIA preparation, assessments, and sustainability certifications. Processing typically takes 10-15 days.";
     }
     if (msg.includes('contact') || msg.includes('phone') || msg.includes('call')) {
-        return "You can reach us at +971 2877 9490 or WhatsApp +971 542323854. Our office is at Abdulla Darwish Building, 17th Floor, Abu Dhabi.";
+        return "You can reach us at +971 2877 9490 or WhatsApp +971 542323854.";
     }
     if (msg.includes('price') || msg.includes('cost') || msg.includes('fee')) {
         return "Our pricing varies by service. Contact us for a free consultation and quote. We offer transparent pricing with no hidden fees.";
@@ -566,7 +629,7 @@ function getBotResponse(message) {
         return "Processing times vary: Municipality (5-10 days), Environmental (10-15 days), Civil Defense (2-5 days), Traffic (4-8 days). We can often expedite for urgent cases.";
     }
     if (msg.includes('location') || msg.includes('address') || msg.includes('office')) {
-        return "Our Abu Dhabi office is at Office 1701, 17th Floor, Abdulla Darwish Building - C-1, Hamdan Bin Mohammed St. We serve Al Ain and all of Abu Dhabi.";
+        return "We serve Al Ain and all of Abu Dhabi — contact us and we'll share our office details.";
     }
     if (msg.includes('thank')) {
         return "You're welcome! Feel free to reach out anytime. We're here to help with all your approval needs!";

@@ -1,0 +1,89 @@
+# ============================================================
+# .htaccess for alainapproval.com
+# Security hardening (mirrors the Dubai/Sharjah approval sites)
+# NOTE: clean-URL (.html removal) is intentionally NOT enabled here,
+#       because this site's internal links use .html.
+# ============================================================
+
+# ============================================================
+# FORCE HTTPS + www (single redirect)
+# Requires the SSL certificate to cover www.alainapproval.com
+# ============================================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} !^www\. [NC]
+    RewriteRule ^(.*)$ https://www.alainapproval.com/$1 [L,R=301]
+
+    # Belt-and-suspenders: block direct web access to the raw leads folder
+    RewriteRule ^admin/data/ - [F,L]
+</IfModule>
+
+# ============================================================
+# PREVENT DIRECTORY BROWSING
+# (files in /uploads stay directly reachable by URL, but the
+#  folder can't be listed/enumerated)
+# ============================================================
+Options -Indexes
+
+# ============================================================
+# BLOCK SENSITIVE FILES (raw data, configs, logs, backups)
+# Uploads (pdf/doc/docx/jpg/png) are NOT affected.
+# ============================================================
+<FilesMatch "\.(json|env|log|bak|sql|sh|ini)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block hidden files (except .htaccess itself)
+<FilesMatch "^\.(?!htaccess)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ============================================================
+# SECURITY HEADERS
+# ============================================================
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# ============================================================
+# COMPRESSION (GZIP)
+# ============================================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE image/svg+xml application/xml
+</IfModule>
+
+# ============================================================
+# BROWSER CACHING
+# ============================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
