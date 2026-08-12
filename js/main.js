@@ -620,7 +620,7 @@ function getBotResponse(message) {
         return "Our Environmental Approval services include EIA preparation, assessments, and sustainability certifications. Processing typically takes 10-15 days.";
     }
     if (msg.includes('contact') || msg.includes('phone') || msg.includes('call')) {
-        return "You can reach us at +971 2877 9490 or WhatsApp +971 542323854.";
+        return "You can reach us at +971 2 546 4741 or WhatsApp +971 542323854.";
     }
     if (msg.includes('price') || msg.includes('cost') || msg.includes('fee')) {
         return "Our pricing varies by service. Contact us for a free consultation and quote. We offer transparent pricing with no hidden fees.";
@@ -635,7 +635,7 @@ function getBotResponse(message) {
         return "You're welcome! Feel free to reach out anytime. We're here to help with all your approval needs!";
     }
     
-    return "Thank you for your message. For detailed assistance, please call us at +971 2877 9490 or click the WhatsApp button to chat directly with our team. We're available 24/7!";
+    return "Thank you for your message. For detailed assistance, please call us at +971 2 546 4741 or click the WhatsApp button to chat directly with our team. We're available 24/7!";
 }
 
 function escapeHtml(text) {
@@ -1120,4 +1120,4 @@ document.addEventListener('DOMContentLoaded', function() {
 console.log('%c Al Ain Approval Services ', 'background: #CE1126; color: white; font-size: 20px; padding: 10px;');
 console.log('%c Authority Approval Consultancy ', 'background: #007A5E; color: white; font-size: 14px; padding: 5px;');
 console.log('Website: www.alainapproval.com');
-console.log('Phone: +971 2877 9490');
+console.log('Phone: +971 2 546 4741');
