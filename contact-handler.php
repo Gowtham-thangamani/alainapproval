@@ -12,6 +12,36 @@
 session_start();
 require_once __DIR__ . '/email-config.php';
 
+/**
+ * Mirror this enquiry into the DAS central leads inbox (dasandpartnersengineering.com).
+ * Best-effort and time-boxed so it never blocks or breaks the visitor's submission.
+ */
+if (!function_exists('das_forward_central')) {
+    function das_forward_central(array $fields) {
+        $endpoint = 'https://www.dasandpartnersengineering.com/leads/api/submit.php';
+        $payload  = json_encode($fields);
+        try {
+            if (function_exists('curl_init')) {
+                $ch = curl_init($endpoint);
+                curl_setopt_array($ch, [
+                    CURLOPT_POST           => true,
+                    CURLOPT_POSTFIELDS     => $payload,
+                    CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_TIMEOUT        => 4,
+                    CURLOPT_CONNECTTIMEOUT => 3,
+                ]);
+                curl_exec($ch);
+                curl_close($ch);
+            } else {
+                @file_get_contents($endpoint, false, stream_context_create([
+                    'http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $payload, 'timeout' => 4],
+                ]));
+            }
+        } catch (Throwable $e) { /* best-effort; ignore */ }
+    }
+}
+
 header('Content-Type: application/json; charset=utf-8');
 
 /**
@@ -180,6 +210,19 @@ $new_message = [
     'ip'          => $_SERVER['REMOTE_ADDR'] ?? ''
 ];
 save_message_to_file($new_message);
+
+// Mirror to the DAS central leads inbox (best-effort)
+das_forward_central([
+    'site'      => 'alain-approval',
+    'form_type' => 'contact',
+    'name'      => $name,
+    'email'     => $email,
+    'phone'     => $phone,
+    'company'   => $company,
+    'service'   => $service . ($subject !== '' ? ' (' . $subject . ')' : ''),
+    'message'   => $message,
+    'page_url'  => $_SERVER['HTTP_REFERER'] ?? '',
+]);
 
 // Build a plain-text attachments block for the admin email
 $attachments_text = '';
