@@ -340,6 +340,13 @@ function closeModal(id) {
     }
 }
 
+// Open the application modal, pre-filling the requested service
+function openApplicationModal(service) {
+    const field = document.getElementById('appService');
+    if (field) field.value = service || '';
+    openModal('applicationModal');
+}
+
 // Close modal on outside click
 document.addEventListener('click', function(e) {
     if (e.target.classList.contains('modal')) {
