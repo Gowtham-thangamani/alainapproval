@@ -627,7 +627,7 @@ function getBotResponse(message) {
         return "Our Environmental Approval services include EIA preparation, assessments, and sustainability certifications. Processing typically takes 10-15 days.";
     }
     if (msg.includes('contact') || msg.includes('phone') || msg.includes('call')) {
-        return "You can reach us at +971 2 546 4741 or WhatsApp +971 542323854.";
+        return "You can reach us at +971 2 546 4741 or WhatsApp +971 503512542.";
     }
     if (msg.includes('price') || msg.includes('cost') || msg.includes('fee')) {
         return "Our pricing varies by service. Contact us for a free consultation and quote. We offer transparent pricing with no hidden fees.";
@@ -870,7 +870,7 @@ function initMobileMenu() {
 
 // ===== WHATSAPP CLICK =====
 function openWhatsApp() {
-    const phone = '971542323854';
+    const phone = '971503512542';
     const message = encodeURIComponent('Hello! I am interested in your approval services. Please provide more information.');
     window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
 }

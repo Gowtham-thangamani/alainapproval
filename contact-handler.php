@@ -279,7 +279,7 @@ Your Message:
 $message
 -------------------------------------------------
 
-For urgent matters, call us on +971 2 546 4741 or WhatsApp +971 54 232 3854.
+For urgent matters, call us on +971 2 546 4741 or WhatsApp +971 50 351 2542.
 
 Best regards,
 Al Ain Approval Team
