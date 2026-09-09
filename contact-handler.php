@@ -13,8 +13,10 @@ session_start();
 require_once __DIR__ . '/email-config.php';
 
 /**
- * Mirror this enquiry into the DAS central leads inbox (dasandpartnersengineering.com).
- * Best-effort and time-boxed so it never blocks or breaks the visitor's submission.
+ * Send this enquiry to the DAS central leads inbox (dasandpartnersengineering.com).
+ * This is the authoritative destination, not a mirror: the caller MUST surface a
+ * failure to the visitor rather than reporting success for a lead that never landed.
+ * Returns true only on a 2xx response from /api/contact.
  */
 if (!function_exists('das_forward_central')) {
     function das_forward_central(array $fields) {
@@ -34,13 +36,21 @@ if (!function_exists('das_forward_central')) {
                     CURLOPT_CONNECTTIMEOUT => 5,
                 ]);
                 curl_exec($ch);
+                $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
                 curl_close($ch);
-            } else {
-                @file_get_contents($endpoint, false, stream_context_create([
-                    'http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $payload, 'timeout' => 4],
-                ]));
+                return ($code >= 200 && $code < 300);
             }
-        } catch (Throwable $e) { /* best-effort; ignore */ }
+            $resp = @file_get_contents($endpoint, false, stream_context_create([
+                'http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $payload, 'timeout' => 8, 'ignore_errors' => true],
+            ]));
+            if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+                $c = (int) $m[1];
+                return ($c >= 200 && $c < 300);
+            }
+            return ($resp !== false);
+        } catch (Throwable $e) {
+            return false;
+        }
     }
 }
 
@@ -213,8 +223,8 @@ $new_message = [
 ];
 save_message_to_file($new_message);
 
-// Mirror to the DAS central leads inbox (best-effort)
-das_forward_central([
+// Send to the DAS central leads inbox (authoritative destination)
+$central_ok = das_forward_central([
     'source'    => 'alain-approval',
     'form_type' => 'contact',
     'name'      => $name,
@@ -294,7 +304,18 @@ https://www.alainapproval.com
     mail($email, $cust_subject, $cust_body, $cust_headers);
 }
 
-// The enquiry is safely stored; report success even if the mail server is slow/unavailable
+// The enquiry is stored locally and emailed regardless, but success is reported only
+// once it has actually landed in the DAS central admin panel — a lead that never
+// arrived must not be reported to the visitor as submitted.
+if (!$central_ok) {
+    http_response_code(502);
+    echo json_encode([
+        'success' => false,
+        'message' => 'We could not submit your enquiry right now. Please try again in a moment.'
+    ]);
+    exit;
+}
+
 echo json_encode([
     'success' => true,
     'message' => 'Thank you ' . $name . '! Your enquiry has been submitted successfully. We will contact you within 24 hours.'

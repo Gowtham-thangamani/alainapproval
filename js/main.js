@@ -1123,6 +1123,67 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// ===== SERVICE APPLICATION FORM =====
+// The "Service Application" modal appears on every service page but had no submit
+// handler, so applications silently went nowhere. Route it through contact-handler.php,
+// which stores the enquiry, emails it, and sends it to the DAS central admin panel.
+document.addEventListener('DOMContentLoaded', function() {
+    const appForm = document.getElementById('applicationForm');
+    if (!appForm) return;
+
+    appForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const val = id => (document.getElementById(id)?.value || '').trim();
+        const name = val('appName');
+        const email = val('appEmail');
+        const phone = val('appPhone');
+        const project = val('appProject');
+
+        if (!name || !email || !phone || !project) {
+            showAlert('Please fill in your name, email, phone and project description.', 'error');
+            return;
+        }
+
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        submitBtn.disabled = true;
+
+        const payload = new FormData();
+        payload.append('name', name);
+        payload.append('email', email);
+        payload.append('phone', phone);
+        payload.append('company', val('appCompany'));
+        payload.append('service', val('appService') || 'Service Application');
+        payload.append('subject', 'Service Application');
+        payload.append('message', project);
+
+        try {
+            const response = await fetch('contact-handler.php', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: payload
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                showAlert(result.message || 'Thank you! Your application has been submitted.', 'success');
+                this.reset();
+                closeModal('applicationModal');
+            } else {
+                showAlert(result.message || 'Something went wrong. Please try again.', 'error');
+            }
+        } catch (error) {
+            console.error('Application submission error:', error);
+            showAlert('We could not reach the server. Please call or WhatsApp us so we do not miss your application.', 'error');
+        } finally {
+            submitBtn.innerHTML = originalBtnText;
+            submitBtn.disabled = false;
+        }
+    });
+});
+
 // ===== CONSOLE MESSAGE =====
 console.log('%c Al Ain Approval Services ', 'background: #CE1126; color: white; font-size: 20px; padding: 10px;');
 console.log('%c Authority Approval Consultancy ', 'background: #007A5E; color: white; font-size: 14px; padding: 5px;');
