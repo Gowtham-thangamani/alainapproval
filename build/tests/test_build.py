@@ -35,8 +35,18 @@ class Built(unittest.TestCase):
     def test_home_renders_sections(self):
         self.assertIn("index.html", self.paths)
         html = self.read("index.html")
-        for sid in ("hero", "trust", "expertise", "process", "clients", "cta"):
+        for sid in ("hero", "trust", "expertise", "engineering", "process", "clients", "cta"):
             self.assertIn(f'id="{sid}"', html, sid)
+        # Every service in the catalogue is linked from the home page (owner request, 2026-11-02).
+        for slug in ("municipality", "civil-defense", "environmental", "traffic", "electricity-water", "sewerage",
+                     "urban-planning", "utilities", "telecom", "construction", "noc"):
+            self.assertIn(f'href="services.html#{slug}"', html, slug)
+        for page in ("idas-approval", "storm-water-network-design", "road-design-and-traffic-diversions",
+                     "district-cooling-design", "pipeline-design", "parking-design", "building-entrance-approval",
+                     "villa-design", "building-design", "buildings-structural-evaluation"):
+            self.assertIn(f'href="{page}.html"', html, page)
+        self.assertEqual(html.count('data-category="authority"'), 11)
+        self.assertEqual(html.count('data-category="engineering"'), 10)
         self.assertIn("From application to approval", html)
         self.assertIn("Approvals simplified.", html)
         self.assertIn('aria-current="page"', html)
