@@ -22,11 +22,12 @@ from build.components import Page, document  # noqa: E402
 PAGE_MODULES: list[str] = [
     "build.content.home",
     "build.content.about",
+    "build.content.services_page",
 ]
 
 # Link targets that later tasks create. A problem mentioning one of these is reported as PENDING
 # (exit 0) instead of failing the build. Must be empty before release (Task 11/13 drain it).
-TRANSITIONAL: set[str] = {"services.html#engineering", "sitemap.html"}
+TRANSITIONAL: set[str] = {"sitemap.html", "contact.html#faq"}
 
 
 def split_problems(problems: list[str]) -> tuple[list[str], list[str]]:

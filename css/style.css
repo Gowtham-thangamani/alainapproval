@@ -202,7 +202,30 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .card-icon p { font-size: .88rem; }
 .card-icon .card__arrow { position: absolute; right: 20px; top: 26px; }
 .card--borderless { border: 0; background: transparent; padding: 0; }
+.cards--5 .card-illustrated, .cards--6 .card-illustrated, .cards--4 .card-illustrated { padding: 22px 20px 48px; }
+.cards--5 .card-illustrated h3, .cards--6 .card-illustrated h3, .cards--4 .card-illustrated h3 { font-size: 1.12rem; }
+.cards--5 .card-illustrated p, .cards--6 .card-illustrated p, .cards--4 .card-illustrated p { font-size: .84rem; }
+.cards--5 .card-illustrated .card__row .icon, .cards--6 .card-illustrated .card__row .icon, .cards--4 .card-illustrated .card__row .icon { position: absolute; right: 18px; bottom: 18px; }
+.cards--5 .card-illustrated .illustration, .cards--6 .card-illustrated .illustration { max-height: 110px; margin-bottom: 14px; }
 .card-num { color: var(--red); font-weight: 600; margin-right: 6px; }
+
+ /* Expandable directory cards (services page) */
+.section--tabs { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.card-expandable { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: start; padding: 18px 20px 20px; }
+.card-expandable .illustration { width: 112px; }
+.card-expandable h3 { font-family: var(--font-body); font-weight: 600; font-size: 1.02rem; }
+.card-expandable .card__body > p { font-size: .86rem; margin-top: 4px; }
+.card-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 0; background: none; border: 0; border-bottom: 1.5px solid var(--gold); color: var(--red); font-size: .82rem; font-weight: 600; cursor: pointer; }
+.card-toggle .icon { color: var(--red); transition: transform .25s var(--ease); }
+.card-toggle[aria-expanded="true"] .icon { transform: rotate(45deg); }
+.card-detail { grid-column: 1 / -1; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+.card-detail p { font-size: .95rem; margin: 0 0 12px; color: var(--ink-2); }
+.card-detail h4 { font-family: var(--font-body); font-weight: 600; font-size: .95rem; margin: 18px 0 8px; }
+.card-detail ul { columns: 2; column-gap: 32px; list-style: disc; padding-left: 20px; margin: 0 0 20px; font-size: .92rem; color: var(--ink-2); }
+.card-detail li { margin-bottom: 4px; break-inside: avoid; }
+.card-detail[hidden] { display: none; }
+.cards--expandable .card.is-open { grid-column: 1 / -1; }
+.cards--expandable .card.is-open .card-detail { max-width: 900px; }
 
 /* Icon rows (scope strips without cards) */
 .icon-list { display: grid; gap: 28px; }
@@ -634,6 +657,8 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   .cards--2, .cards--3, .cards--4, .cards--5, .cards--6, .icon-list--4, .icon-list--3, .icon-list--6, .icon-list--5, .steps-row, .steps-band, .steps-compact, .post-grid, .sitemap-grid, .mission-cards, .form-grid { grid-template-columns: 1fr; }
   .steps-row .step::after, .steps-band .step::after { display: none !important; }
   .card-compact { flex-direction: column; align-items: flex-start; }
+  .card-expandable { grid-template-columns: 1fr; }
+  .card-detail ul { columns: 1; }
   .card-compact .card__arrow { position: static; margin-top: 10px; }
   .office-card { grid-template-columns: minmax(0, 1fr) 24px; }
   .office-card .illustration { display: none; }

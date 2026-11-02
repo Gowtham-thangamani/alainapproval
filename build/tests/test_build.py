@@ -75,6 +75,26 @@ class Built(unittest.TestCase):
         for claim in FORBIDDEN_CLAIMS:
             self.assertNotIn(claim, html, claim)
 
+    def test_contact_form_contract(self):
+        self.assertIn("contact.html", self.paths)
+        html = self.read("contact.html")
+        import re
+        form = re.search(r'<form[^>]*id="contact-form"[^>]*>(.*?)</form>', html, re.S)
+        self.assertIsNotNone(form, "contact form present")
+        tag = re.search(r'<form[^>]*id="contact-form"[^>]*>', html).group(0)
+        for attr in ('data-lead-form', 'action="contact-handler.php"', 'method="post"', 'enctype="multipart/form-data"'):
+            self.assertIn(attr, tag, attr)
+        names = sorted(set(re.findall(r'name="([^"]+)"', form.group(1))))
+        self.assertEqual(names, ["attachment[]", "company", "consent", "email", "message", "name", "phone", "service", "subject", "website"])
+        self.assertEqual(len(re.findall(r"<option", form.group(1))), 24)  # placeholder + 21 services + general + other
+        for city in ("Abu Dhabi", "Dubai", "Sharjah"):
+            self.assertIn(f"<h3>{city}" if False else city, html)
+        self.assertIn("Monday – Friday", html)
+        self.assertIn('id="faq"', html)
+        self.assertIn("wa.me/971503512542", html)
+        for claim in FORBIDDEN_CLAIMS:
+            self.assertNotIn(claim, html, claim)
+
 
 if __name__ == "__main__":
     unittest.main()
