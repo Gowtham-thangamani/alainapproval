@@ -21,6 +21,7 @@ from build.components import Page, document  # noqa: E402
 # Content modules, each exposing build() -> list[tuple[Page, str]]. Filled in by later tasks.
 PAGE_MODULES: list[str] = [
     "build.content.home",
+    "build.content.about",
 ]
 
 # Link targets that later tasks create. A problem mentioning one of these is reported as PENDING

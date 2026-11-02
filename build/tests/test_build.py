@@ -44,6 +44,37 @@ class Built(unittest.TestCase):
             self.assertNotIn(claim, html, claim)
         self.assertIn('"@type": "ProfessionalService"', html)
 
+    def test_about_sections(self):
+        self.assertIn("about.html", self.paths)
+        html = self.read("about.html")
+        for sid in ("hero", "story", "values", "disciplines", "approach", "cta"):
+            self.assertIn(f'id="{sid}"', html, sid)
+        self.assertIn("Our mission", html)
+        self.assertIn("Our vision", html)
+        self.assertIn("Clear direction.", html)
+        for claim in FORBIDDEN_CLAIMS:
+            self.assertNotIn(claim, html, claim)
+        self.assertIn('"@type": "BreadcrumbList"', html)
+
+    def test_services_anchors_and_detail(self):
+        self.assertIn("services.html", self.paths)
+        html = self.read("services.html")
+        for slug in ("municipality", "civil-defense", "environmental", "traffic", "electricity-water", "sewerage",
+                     "urban-planning", "utilities", "telecom", "construction", "noc"):
+            self.assertIn(f'id="{slug}"', html, slug)
+        self.assertIn('id="engineering"', html)
+        self.assertIn("Fire Safety Certificates", html)
+        self.assertIn("Grease Trap Approvals", html)
+        for href in ("idas-approval.html", "villa-design.html", "buildings-structural-evaluation.html"):
+            self.assertIn(f'href="{href}"', html)
+        self.assertEqual(html.count('data-category="authority"'), 11)
+        self.assertEqual(html.count('data-category="engineering"'), 10)
+        self.assertIn('data-filter="authority"', html)
+        self.assertIn('"@type": "ItemList"', html)
+        self.assertIn('"@type": "FAQPage"', html)
+        for claim in FORBIDDEN_CLAIMS:
+            self.assertNotIn(claim, html, claim)
+
 
 if __name__ == "__main__":
     unittest.main()
