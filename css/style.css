@@ -274,12 +274,15 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .steps-row--boxed { border: 1px solid var(--line); background: #fff; border-radius: var(--radius); padding: 32px; gap: 24px; }
 .steps-row--boxed .step + .step { border-left: 1px solid var(--line); padding-left: 24px; }
 .steps-row--boxed .step:not(:last-child)::after { display: none; }
-.steps-wrap--band { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+.steps-wrap--band, .side-band { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+.side-band__head .headline { font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.6rem); }
 .steps-wrap--band .steps-head { margin: 0; }
 .steps-band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .steps-band .step-num { font-size: 1.1rem; width: 40px; height: 40px; border: 1.5px solid var(--gold); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
 .steps-timeline { display: grid; gap: 0; }
-.steps-timeline .step { display: grid; grid-template-columns: 56px 1fr; gap: 24px; padding-bottom: 28px; }
+.steps-timeline .step { display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto; gap: 4px 24px; padding-bottom: 28px; }
+.steps-timeline .step-num { grid-row: 1 / span 2; }
+.steps-timeline .step h3, .steps-timeline .step p { grid-column: 2; }
 .steps-timeline .step-num { width: 48px; height: 48px; border: 1.5px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
 .steps-timeline .step__icon { display: none; }
 .steps-timeline .step h3 { margin-top: 10px; }
@@ -634,7 +637,7 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   .icon-list--4, .icon-list--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .icon-list--6, .icon-list--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .icon-list li { border-left: 0; padding-left: 0; }
-  .grid-2, .grid-2--wide-left, .grid-2--wide-right, .overview, .values, .faq-layout--split, .article-layout, .legal-layout, .sitemap-bottom, .steps-wrap--band, .post-featured, .insights-layout, .consult--photo, .admin-split { grid-template-columns: 1fr; }
+  .grid-2, .grid-2--wide-left, .grid-2--wide-right, .overview, .values, .faq-layout--split, .article-layout, .legal-layout, .sitemap-bottom, .steps-wrap--band, .side-band, .post-featured, .insights-layout, .consult--photo, .admin-split { grid-template-columns: 1fr; }
   .steps-row, .steps-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps-row .step:nth-child(2n)::after, .steps-band .step:nth-child(2n)::after { display: none; }
   .steps-row--boxed .step + .step { border-left: 0; padding-left: 0; }

@@ -45,6 +45,27 @@ class ServicePages(unittest.TestCase):
         for claim in FORBIDDEN_CLAIMS:
             self.assertNotIn(claim, html, claim)
 
+    def test_all_ten(self):
+        for svc in site.ENGINEERING_SERVICES:
+            path = svc["href"]
+            with self.subTest(page=path):
+                self.assertIn(path, self.paths, f"{path} not built")
+                html = self.read(path)
+                h1 = re.findall(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+                self.assertEqual(len(h1), 1, "exactly one h1")
+                h1_text = re.sub(r"<[^>]+>", " ", h1[0])
+                for word in svc["title"].replace("&", "&amp;").split()[:2]:
+                    self.assertIn(word.replace("&amp;", "&"), re.sub(r"&amp;", "&", h1_text), f"h1 contains {word}")
+                self.assertIn('id="faq"', html)
+                self.assertGreaterEqual(html.count('class="faq-item"'), 3)
+                self.assertIn('"@type": "Service"', html)
+                self.assertIn(f'"name": "{svc["title"].replace("&", "&")}"', html.replace("\u0026", "&"))
+                self.assertIn('"@type": "BreadcrumbList"', html)
+                self.assertIn('id="related"', html)
+                for claim in FORBIDDEN_CLAIMS:
+                    self.assertNotIn(claim, html, claim)
+        self.assertEqual(self.real, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -147,6 +147,23 @@ def consult(p, service_title, headline_html, intro, variant="blush", fields=("na
                         eyebrow_text=eyebrow_text, photo_name=photo_name)
 
 
+def band(p, eyebrow_text, headline_html, right_html, intro=None, id=None, tone="ivory", wrap=True):
+    """Narrow title column on the left, content on the right (references 07 scope/requirements)."""
+    head = eyebrow(eyebrow_text) + headline_html + (f'<p class="section-text">{intro}</p>' if intro else "")
+    inner = f'<div class="side-band"><div class="side-band__head">{head}</div><div>{right_html}</div></div>'
+    return section(inner, tone=tone, id=id) if wrap else inner
+
+
+def icon_list(p, items, cols=None, loose=False, inline=False):
+    cols = cols or len(items)
+    cls = f"icon-list icon-list--{cols}" + (" icon-list--loose" if loose else "") + (" icon-list--inline" if inline else "")
+    if inline:
+        lis = "".join(f'<li>{icon(p, i["icon"], 40)}<div><h3>{i["title"]}</h3><p>{i["text"]}</p></div></li>' for i in items)
+    else:
+        lis = "".join(f'<li>{icon(p, i["icon"], 44)}<h3>{i["title"]}</h3><p>{i["text"]}</p></li>' for i in items)
+    return f'<ul class="{cls}">{lis}</ul>'
+
+
 def side_photo(p, name, alt):
     return photo(p, name, alt, sizes="(min-width:1024px) 45vw, 100vw", cls="photo-card")
 
