@@ -9,3 +9,6 @@ desktop.ini
 # Dependencies / logs
 node_modules/
 *.log
+
+# Plan-execution scratch (ledger, briefs)
+.superpowers/
