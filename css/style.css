@@ -490,6 +490,11 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .related-mini img { width: 76px; height: 56px; object-fit: cover; border-radius: 4px; }
 .related-mini a { color: var(--ink); font-size: .9rem; font-weight: 500; }
 .related-mini .icon { color: var(--red); }
+.article-section__art .illustration { max-height: 160px; object-fit: contain; }
+.post-card h3 a, .post-featured h2 a { color: inherit; }
+.post-card h3 a:hover, .post-featured h2 a:hover { color: var(--red); text-decoration: none; }
+.article-intro p { font-size: 1.1rem; color: var(--ink-2); line-height: 1.7; }
+.article-body .callout h4 { margin-top: 0; }
 .author-note { padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font-size: .88rem; color: var(--ink-3); }
 
 /* ---------- 19. Legal ---------- */
