@@ -28,6 +28,9 @@ PAGE_MODULES: list[str] = [
     "build.content.services.storm_water",
     "build.content.services.road_design",
     "build.content.services.district_cooling",
+    "build.content.services.pipeline",
+    "build.content.services.parking",
+    "build.content.services.building_entrance",
 ]
 
 # Link targets that later tasks create. A problem mentioning one of these is reported as PENDING

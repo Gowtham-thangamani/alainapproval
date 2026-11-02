@@ -370,6 +370,7 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .consult--photo { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: #fff; border: 1px solid var(--line); }
 .consult--photo .consult__media img { width: 100%; height: 100%; object-fit: cover; }
 .consult--photo .consult__body { background: rgba(255, 255, 255, .92); }
+.consult--photo .form-grid { grid-template-columns: 1fr; }
 .consult--red .eyebrow { color: rgba(255, 255, 255, .85); }
 .consult--red .eyebrow::before { background: var(--gold-light); }
 
@@ -561,6 +562,8 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .callout-labels span::before { content: "—"; color: var(--gold); margin-right: 8px; }
 .subtle-panel { padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 .deliverable-cards .card h3 { font-family: var(--font-body); font-weight: 600; font-size: 1rem; }
+.deliverable-cards .card-icon { padding: 20px 16px; }
+.deliverable-cards .card-icon > .icon { width: 36px; height: 36px; }
 .clients ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 44px; }
 .clients li { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink-3); letter-spacing: .01em; }
 .values { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 56px; align-items: center; }
