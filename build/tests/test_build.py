@@ -69,6 +69,9 @@ class Built(unittest.TestCase):
             self.assertIn(f'href="{href}"', html)
         self.assertEqual(html.count('data-category="authority"'), 11)
         self.assertEqual(html.count('data-category="engineering"'), 10)
+        self.assertIn("Our NOC services include:", html)  # acronym keeps its case, suffix not repeated
+        self.assertIn("Our Municipality services include:", html)
+        self.assertNotIn("services services include", html)
         self.assertIn('data-filter="authority"', html)
         self.assertIn('"@type": "ItemList"', html)
         self.assertIn('"@type": "FAQPage"', html)

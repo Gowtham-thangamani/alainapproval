@@ -1,4 +1,6 @@
 """Services directory — reference 03-services."""
+import re
+
 from .. import schema, site
 from ..components import (Page, button, cta_band, esc, faq, headline, hero, icon, illustration, process_steps, section,
                           section_intro, service_cards)
@@ -35,6 +37,14 @@ FAQ = [
 ]
 
 
+def short_name(title: str) -> str:
+    """'NOC Services' -> 'NOC', 'Construction & Demolition Permits' -> 'Construction & Demolition'.
+
+    Used in the 'Our … services include:' heading so acronyms keep their case and the
+    generic suffix is not repeated ("NOC services services")."""
+    return re.sub(r"\s+(Approvals|Permits|Services)$", "", title.strip())
+
+
 def authority_card(p: Page, s: dict) -> str:
     d = DETAIL[s["slug"]]
     paras = "".join(f"<p>{t}</p>" for t in d["paragraphs"])
@@ -47,7 +57,7 @@ def authority_card(p: Page, s: dict) -> str:
         f'<button class="card-toggle" type="button" aria-expanded="false" aria-controls="{did}" data-toggle>'
         f'<span>View details</span>{icon(p, "plus", 18)}</button></div>'
         f'<div class="card-detail" id="{did}" hidden>{paras}'
-        f'<h4>Our {s["title"].lower()} services include:</h4><ul>{items}</ul>'
+        f'<h4>Our {short_name(s["title"])} services include:</h4><ul>{items}</ul>'
         f'{button("Apply now", f"contact.html?service={s["slug"]}", "primary", p=p)}</div>'
         f'</article>')
 
