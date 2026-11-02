@@ -24,6 +24,7 @@ PAGE_MODULES: list[str] = [
     "build.content.about",
     "build.content.services_page",
     "build.content.contact",
+    "build.content.services.idas",
 ]
 
 # Link targets that later tasks create. A problem mentioning one of these is reported as PENDING

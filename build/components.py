@@ -162,7 +162,8 @@ def service_cards(p: Page, items, cols: int = 3, variant: str = "illustrated") -
     for it in items:
         if isinstance(it, str):
             it = site.service(it)
-        href = p.root + it["href"] if not it["href"].startswith(("http", "#")) else it["href"]
+        raw = it.get("href") or ""
+        href = p.root + raw if raw and not raw.startswith(("http", "#")) else raw
         cat = f' data-category="{it["category"]}"' if it.get("category") else ""
         title, blurb = it["title"], it.get("blurb", "")
         if variant == "illustrated":
@@ -196,7 +197,7 @@ def process_steps(p: Page, headline_html: str, steps, variant: str = "row", eyeb
 
 
 def faq(p: Page, items, headline_html: str, eyebrow_text: str = "Frequently asked questions", layout: str = "split",
-        link=None, icon_style: str = "plus", numbered: bool = False) -> str:
+        link=None, icon_style: str = "plus", numbered: bool = False, intro_extra: str = "") -> str:
     rows = []
     for i, (q, a) in enumerate(items, 1):
         qid = "faq-" + slugify(q)
@@ -210,9 +211,9 @@ def faq(p: Page, items, headline_html: str, eyebrow_text: str = "Frequently aske
     if link:
         label, href = link
         link_html = f'<div class="faq-link">{button(label, href, "link", p=p)}</div>'
-    head = eyebrow(eyebrow_text) + headline_html if eyebrow_text else headline_html
+    head = (eyebrow(eyebrow_text) if eyebrow_text else "") + headline_html + intro_extra
     return (f'<div class="faq-layout faq-layout--{layout} faq-icons-{icon_style}">'
-            f'<div class="faq-intro">{head}{link_html}</div>'
+            f'<div class="faq-intro"><div class="faq-intro__text">{head}</div>{link_html}</div>'
             f'<div class="faq" data-accordion>{"".join(rows)}</div></div>')
 
 

@@ -107,10 +107,9 @@ def build():
         f'<p class="section-text" style="margin-bottom:26px">We’re here to discuss your project in person.</p>{office_cards(p)}</div></div>',
         tone="white", id="contact"))
     body.append(section(
-        faq(p, FAQ, headline("Common questions.", "Quick answers."), layout="split",
-            link=None).replace('</div><div class="faq" data-accordion>',
-                               '<p class="section-text">Find answers to common questions about our services, process and getting started.</p>'
-                               f'<div class="faq-link">{button("Contact Our Team", "#enquiry", "outline", p=p)}</div></div><div class="faq" data-accordion>', 1),
+        faq(p, FAQ, headline("Common questions.", "Quick answers."), layout="split", link=None,
+            intro_extra='<p class="section-text">Find answers to common questions about our services, process and getting started.</p>'
+                        f'<div class="faq-link">{button("Contact Our Team", "#enquiry", "outline", p=p)}</div>'),
         tone="ivory", id="faq"))
     body.append(cta_band(
         p, "Ready to get started?", "Let’s move your project forward.",

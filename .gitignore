@@ -12,3 +12,5 @@ node_modules/
 
 # Plan-execution scratch (ledger, briefs)
 .superpowers/
+__pycache__/
+*.pyc

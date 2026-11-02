@@ -140,6 +140,8 @@ h2.headline, .section-head h2 { font-size: clamp(2rem, 1.4rem + 2vw, 2.9rem); li
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px; }
 .section-head__text { max-width: 760px; }
 .section-head__link { flex: none; padding-bottom: 6px; }
+.section-head__aside { max-width: 40ch; margin: 0; padding-bottom: 8px; }
+.req-head { margin-bottom: 32px; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .grid-2--center { align-items: center; }
 .grid-2--wide-left { grid-template-columns: 1.25fr 1fr; }
@@ -171,6 +173,9 @@ h2.headline, .section-head h2 { font-size: clamp(2rem, 1.4rem + 2vw, 2.9rem); li
 .breadcrumb li + li::before { content: "/"; margin-right: 10px; color: var(--ink-3); }
 .breadcrumb a { color: var(--red); border-bottom: 1.5px solid var(--gold); padding-bottom: 2px; }
 .breadcrumb [aria-current] { color: var(--ink-3); }
+
+.page-service .hero h1 .accent { font-size: .8em; line-height: 1.14; margin-top: 4px; }
+.page-service .hero h1 .accent.inline { font-size: inherit; }
 
 /* ---------- 8. Trust strip ---------- */
 .trust-strip { background: var(--red); color: #fff; padding: 22px 0; }
@@ -288,6 +293,8 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 /* ---------- 11. FAQ ---------- */
 .faq-layout--split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr); gap: 56px; align-items: start; }
 .faq-layout--stack .faq-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
+.faq-intro__text { flex: 1 1 auto; min-width: 0; }
+.faq-layout--stack .faq-link, .faq-layout--two-col .faq-link, .faq-layout--row .faq-link { flex: none; margin: 0 0 6px; }
 .faq-layout--two-col .faq-intro { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .faq-layout--two-col .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .faq-layout--row .faq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
