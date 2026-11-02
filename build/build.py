@@ -38,6 +38,7 @@ PAGE_MODULES: list[str] = [
     "build.content.insights",
     "build.content.legal",
     "build.content.sitemap_page",
+    "build.content.admin_login",
 ]
 
 # Link targets that later tasks create. A problem mentioning one of these is reported as PENDING

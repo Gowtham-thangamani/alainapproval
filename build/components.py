@@ -35,6 +35,7 @@ class Page:
     body_class: str = ""
     noindex: bool = False
     extra_head: str = ""
+    extra_body: str = ""
 
     @property
     def url(self) -> str:
@@ -377,5 +378,5 @@ def document(p: Page, body_html: str) -> str:
     return ("<!doctype html>\n"
             f'<html lang="en"><head>{head(p)}</head><body{body_cls}>'
             '<a class="skip-link" href="#main">Skip to content</a>'
-            f'{header(p)}<main id="main">{body_html}</main>{footer(p)}{whatsapp_float(p)}'
+            f'{header(p)}<main id="main">{body_html}</main>{footer(p)}{whatsapp_float(p)}{p.extra_body}'
             "</body></html>\n")
