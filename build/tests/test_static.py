@@ -10,7 +10,8 @@ JS = ROOT / "js" / "main.js"
 TOKENS = {
     "--red": "#B51E29", "--red-deep": "#971320", "--gold": "#AD7E2D", "--charcoal": "#202124",
     "--ivory": "#F8F5EF", "--white": "#FFFFFF", "--ink": "#1f1f1f", "--ink-2": "#4a4a4a",
-    "--ink-3": "#777777", "--line": "#e8e2d8", "--blush": "#faf0f0",
+    "--ink-3": "#6a6a6a",  # darkened from the spec's #777777 for WCAG AA (ruling)
+    "--line": "#e8e2d8", "--blush": "#faf0f0",
 }
 
 
@@ -25,6 +26,12 @@ class Stylesheet(unittest.TestCase):
     def test_css_braces_balanced(self):
         body = re.sub(r"/\*.*?\*/", "", self.css, flags=re.S)
         self.assertEqual(body.count("{"), body.count("}"))
+
+    def test_css_accessibility_fixes(self):
+        self.assertIn("--gold-text", self.css)
+        self.assertIn(".search-box:focus-within", self.css)
+        self.assertRegex(self.css, r"\.primary-nav \{[^}]*visibility: hidden")
+        self.assertNotIn(".site-header.is-stuck ~ * .primary-nav", self.css)
 
     def test_css_fonts_and_contract_classes(self):
         for needle in ("Newsreader", "Manrope", ".site-header", ".hero", ".cta-band", ".faq-item", ".steps-row",
@@ -44,6 +51,10 @@ class Script(unittest.TestCase):
     def test_js_has_no_legacy_widgets(self):
         for bad in ("chatbot", "handleLogin", "Admin@123", "Available 24/7", "translations", "contactMessages"):
             self.assertNotIn(bad, self.js, bad)
+
+    def test_js_drawer_is_inert_when_closed(self):
+        self.assertIn("inert", self.js)
+        self.assertIn("getBoundingClientRect().bottom", self.js)
 
     def test_js_binds_contract_hooks(self):
         for hook in ("data-nav-toggle", "data-lead-form", "data-accordion", "data-tabs", "data-filter", "data-search",

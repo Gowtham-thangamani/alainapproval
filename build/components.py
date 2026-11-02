@@ -145,6 +145,9 @@ def hero(p: Page, eyebrow_text: str, headline_html: str, lead: str, buttons, pho
     meta_html = f'<div class="hero__meta">{meta}</div>' if meta else ""
     eb = eyebrow(eyebrow_text) if eyebrow_text else ""
     classes = "hero" + (f" {cls}" if cls else "")
+    base = f"{p.root}images/photos/{photo_name}"
+    p.extra_head += (f'<link rel="preload" as="image" href="{base}-1600.webp" imagesrcset="{base}-800.webp 800w, {base}-1600.webp 1600w" '
+                     f'imagesizes="(min-width:1024px) 55vw, 100vw" fetchpriority="high">')
     return (f'<section class="{classes}" id="hero"><div class="container hero__grid">'
             f'<div class="hero__content">{crumb}{eb}{headline_html}<p class="lead">{lead}</p>'
             f'<div class="hero__actions">{btns}</div>{meta_html}</div>'
@@ -277,9 +280,10 @@ def consult_form(p: Page, headline_html: str, intro: str, service: str, variant:
 
 def brand(p: Page, light: bool = False, size: int = 56) -> str:
     cls = "brand brand--light" if light else "brand"
-    return (f'<a class="{cls}" href="{p.root}index.html" aria-label="{site.BRAND} — home">'
+    return (f'<a class="{cls}" href="{p.root}index.html">'
             f'<img src="{p.root}images/brand/mark.png" alt="" width="{size}" height="{size}">'
-            f'<span class="brand__text"><span class="brand__name">AL AIN</span><span class="brand__sub">APPROVAL</span></span></a>')
+            f'<span class="brand__text"><span class="brand__name">AL AIN</span> <span class="brand__sub">APPROVAL</span>'
+            f'<span class="visually-hidden"> – home</span></span></a>')
 
 
 def header(p: Page) -> str:
@@ -333,7 +337,7 @@ def footer(p: Page) -> str:
         f'<div class="footer-bottom"><p>© {site.COPYRIGHT_YEAR} {site.BRAND}. All rights reserved. '
         f'Powered by <a href="{site.PARENT["url"]}" target="_blank" rel="noopener">{site.PARENT["name"]}</a>.</p>'
         f'<ul><li><a href="{p.root}privacy.html">Privacy Policy</a></li><li><a href="{p.root}terms.html">Terms of Service</a></li>'
-        f'<li><a href="{p.root}sitemap.html">Sitemap</a></li><li><a href="{p.root}admin/index.html" rel="nofollow">Admin</a></li></ul></div>'
+        f'<li><a href="{p.root}sitemap.html">Sitemap</a></li></ul></div>'
         f'</div></footer>')
 
 

@@ -58,6 +58,7 @@ class Articles(unittest.TestCase):
         self.assertEqual(html.count("data-searchable="), 4)
         self.assertIn('action="subscribe-handler.php"', html)
         self.assertIn("Insights that move", html)
+        self.assertNotIn("Unsubscribe any time", html)
         for bad in ("12 Comments", "Admin</span>", "pagination", "Read More"):
             self.assertNotIn(bad, html, bad)
 

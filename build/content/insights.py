@@ -21,7 +21,7 @@ def subscribe_box(p: Page) -> str:
         '<div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
         '<div class="alert" role="status" aria-live="polite" hidden></div>'
         f'<button class="btn btn-primary" type="submit"><span>Subscribe</span>{icon(p, "arrow-right", 18)}</button>'
-        '<p class="form-note">We send occasional updates only. Unsubscribe any time.</p></form>'
+        '<p class="form-note">We send occasional updates only.</p></form>'
         f'{illustration(p, "municipality")}</div>')
 
 

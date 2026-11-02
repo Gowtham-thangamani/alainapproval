@@ -49,7 +49,7 @@ class HeaderFooter(unittest.TestCase):
         self.assertIn("Powered by", f)
         self.assertIn("© 2026", f)
         self.assertIn('href="sitemap.html"', f)
-        self.assertIn('href="admin/index.html"', f)
+        self.assertNotIn('admin/index.html', f)  # no public link to the demo-auth admin login (review finding)
         self.assertNotIn("Admin Login", f)
         self.assertIn("+971 2 546 4741", f)
         self.assertIn("info@alainapproval.com", f)

@@ -23,18 +23,30 @@
   /* ---------- Mobile navigation drawer ---------- */
   var navToggle = $('[data-nav-toggle]');
   var nav = navToggle && document.getElementById(navToggle.getAttribute('aria-controls'));
+  var mqDesktop = window.matchMedia('(min-width: 1024px)');
+  function syncInert() {
+    // The closed drawer is off-screen on phones: keep it out of the tab order and the accessibility tree.
+    if (!nav) return;
+    if (mqDesktop.matches || nav.classList.contains('is-open')) nav.removeAttribute('inert');
+    else nav.setAttribute('inert', '');
+  }
   function setNav(open) {
     if (!nav) return;
     nav.classList.toggle('is-open', open);
+    // Start the drawer exactly under the header (top bar + header), whatever the scroll position.
+    nav.style.top = open && header ? Math.max(0, header.getBoundingClientRect().bottom) + 'px' : '';
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.classList.toggle('nav-open', open);
+    syncInert();
   }
   if (navToggle && nav) {
     navToggle.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setNav(false); navToggle.focus(); } });
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) setNav(false); });
+    var onBreakpoint = function () { setNav(false); };
+    if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onBreakpoint); else if (mqDesktop.addListener) mqDesktop.addListener(onBreakpoint);
+    syncInert();
   }
 
   /* ---------- Disclosure toggles (FAQ accordions, expandable cards) ---------- */

@@ -74,6 +74,8 @@ class Built(unittest.TestCase):
         self.assertIn('"@type": "FAQPage"', html)
         for claim in FORBIDDEN_CLAIMS:
             self.assertNotIn(claim, html, claim)
+        for phrase in ("relationships with", "expedite", "unmatched", "minimize processing times", "faster"):
+            self.assertNotIn(phrase, html.lower(), phrase)
 
     def test_contact_form_contract(self):
         self.assertIn("contact.html", self.paths)
