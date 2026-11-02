@@ -23,11 +23,12 @@ PAGE_MODULES: list[str] = [
     "build.content.home",
     "build.content.about",
     "build.content.services_page",
+    "build.content.contact",
 ]
 
 # Link targets that later tasks create. A problem mentioning one of these is reported as PENDING
 # (exit 0) instead of failing the build. Must be empty before release (Task 11/13 drain it).
-TRANSITIONAL: set[str] = {"sitemap.html", "contact.html#faq"}
+TRANSITIONAL: set[str] = {"sitemap.html"}
 
 
 def split_problems(problems: list[str]) -> tuple[list[str], list[str]]:
