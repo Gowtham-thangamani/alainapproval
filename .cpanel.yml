@@ -1,0 +1,13 @@
+---
+# cPanel Git Version Control deploy for alainapproval.com (GoDaddy server 148.72.0.180, cPanel user ltqzrzb20whk).
+# Use: Git Version Control -> alainapproval -> Manage -> Pull or Deploy ->
+#      "Update from Remote", then "Deploy HEAD Commit".
+# Copies the generated site files over the live folder. NEVER deletes anything on the server and never
+# copies permissions. Aborts if the live folder is missing. Never copied: .git, this file, .htaccess,
+# any config.php, build/ (Python generator), db/, docs/, uploads/, *.md, *.zip.
+deployment:
+  tasks:
+    - /bin/echo "[deploy] /home/ltqzrzb20whk/repositories/alainapproval -> /home/ltqzrzb20whk/public_html/alainapproval.com"
+    - if [ ! -d "/home/ltqzrzb20whk/repositories/alainapproval" ] || [ ! -d "/home/ltqzrzb20whk/public_html/alainapproval.com" ]; then /bin/echo "[deploy] ABORTED - folder missing"; elif [ -x /usr/bin/rsync ]; then /usr/bin/rsync -rltv --no-perms --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --exclude='.git' --exclude='.gitignore' --exclude='.gitattributes' --exclude='.cpanel.yml' --exclude='.htaccess' --exclude='config.php' --exclude='db' --exclude='docs' --exclude='build' --exclude='__pycache__' --exclude='uploads' --exclude='*.md' --exclude='*.zip' --exclude='.vscode' --exclude='.claude' --exclude='.superpowers' --exclude='.hintrc' "/home/ltqzrzb20whk/repositories/alainapproval/" "/home/ltqzrzb20whk/public_html/alainapproval.com/" && /bin/echo "[deploy] rsync OK"; else cd "/home/ltqzrzb20whk/repositories/alainapproval" && /bin/tar -cf - --exclude='.git' --exclude='.gitignore' --exclude='.gitattributes' --exclude='.cpanel.yml' --exclude='.htaccess' --exclude='config.php' --exclude='db' --exclude='docs' --exclude='build' --exclude='__pycache__' --exclude='uploads' --exclude='*.md' --exclude='*.zip' --exclude='.vscode' --exclude='.claude' --exclude='.superpowers' --exclude='.hintrc' . | ( cd "/home/ltqzrzb20whk/public_html/alainapproval.com" && /bin/tar --no-same-permissions --no-overwrite-dir -xvf - ) && /bin/echo "[deploy] tar copy OK"; fi
+    - if [ -d "/home/ltqzrzb20whk/public_html/alainapproval.com" ]; then /bin/chmod 755 "/home/ltqzrzb20whk/public_html/alainapproval.com" && /bin/echo "[deploy] site folder set to 755"; fi
+    - /bin/echo "[deploy] finished"
