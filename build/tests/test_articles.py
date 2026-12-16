@@ -9,6 +9,7 @@ from build.tests.test_build import FORBIDDEN_CLAIMS
 
 REPO = Path(__file__).resolve().parents[2]
 ARTICLES = [
+    "blog/abu-dhabi-circular-9-2026-al-ain-construction.html",
     "blog/complete-guide-municipality-approvals.html",
     "blog/civil-defense-fire-safety-requirements.html",
     "blog/environmental-impact-assessment-guide.html",
@@ -55,7 +56,7 @@ class Articles(unittest.TestCase):
             self.assertIn(f'href="{path}"', html, path)
         self.assertIn("data-search", html)
         self.assertIn('data-chip="all"', html)
-        self.assertEqual(html.count("data-searchable="), 4)
+        self.assertEqual(html.count("data-searchable="), len(ARTICLES))
         self.assertIn('action="subscribe-handler.php"', html)
         self.assertIn("Insights that move", html)
         self.assertNotIn("Unsubscribe any time", html)
