@@ -1,4 +1,5 @@
 # General guidance; no fees, durations or guarantees. Facts from the UPPC press release (13 Oct 2026) and law-firm analysis.
+# Expanded 17 Dec 2026 (why it was issued, report contents, roles, mistakes, worked example).
 """Article: Abu Dhabi Circular No. 9 of 2026 — what it means for construction projects in Al Ain."""
 from ... import schema
 from ...components import faq, headline, section
@@ -13,7 +14,7 @@ META = register({
     "lead": "Abu Dhabi Circular No. 9 of 2026 changes how construction phases are documented and closed across the emirate, including Al Ain. Here is what consultants, contractors and owners need to do.",
     "excerpt": "Circular No. 9 of 2026 brings certified phase reports, joint liability and digital submissions to every building project in Abu Dhabi emirate, including Al Ain.",
     "category": "Municipality", "category_slug": "municipality",
-    "date": "2026-12-16", "read_minutes": 9,
+    "date": "2026-12-16", "modified": "2026-12-17", "read_minutes": 12,
     "hero_photo": "construction-site", "hero_alt": "Abu Dhabi Circular No. 9 of 2026 - building under construction in Al Ain",
     "card_photo": "construction-site", "card_alt": "Building under construction, covered by Abu Dhabi Circular No. 9 of 2026",
 })
@@ -61,6 +62,26 @@ SECTIONS = [
         ),
     },
     {
+        "id": "why-issued", "toc": "Why it was issued", "eyebrow": "Background",
+        "headline": "Why did Abu Dhabi issue Circular No. 9 of 2026?", "illustration": "urban-planning",
+        "body": (
+            "<p>The UPPC says the circular has three aims: to <strong>accelerate project delivery</strong>, to "
+            "<strong>clarify who is accountable</strong> at each stage, and to make oversight more efficient while keeping "
+            "strict quality and safety standards. Its press release summarises the change in three headings: clear "
+            "accountability, digital approvals and continued quality oversight.</p>"
+            "<p>Eng. Abdulla Mohamed Al Blooshi, Director General of the UPPC, said that clear responsibilities and efficient "
+            "procedures are essential for projects across Abu Dhabi to progress smoothly while meeting quality and safety "
+            "standards. He added that expanding the use of certified technical reports and digital processes is intended to "
+            "make delivery more efficient while keeping rigorous regulatory oversight.</p>"
+            "<p>Law-firm analysis places the circular within a wider set of recent DMT measures for the real estate sector. "
+            "These include rules on escrow account disbursements before a project reaches 20% completion and rules on jointly "
+            "owned property and owners' committees. The common thread is more documentation, clearer responsibilities and "
+            "more transparency for investors and owners.</p>"
+            "<p>For Al Ain, where many projects are private villas and small commercial buildings, the practical message is "
+            "simple: the paperwork for each phase now matters as much as the work itself.</p>"
+        ),
+    },
+    {
         "id": "what-changes", "toc": "What changes on site", "eyebrow": "What changes",
         "headline": "What changes for consultants and contractors?", "illustration": "construction-demolition",
         "body": (
@@ -104,6 +125,34 @@ SECTIONS = [
         ),
     },
     {
+        "id": "report-contents", "toc": "What a report contains", "eyebrow": "Report contents",
+        "headline": "What should a certified phase report contain?", "illustration": "building",
+        "body": (
+            "<p>The circular sets the minimum content. At the end of each phase, the report must be <strong>dated and signed "
+            "by both the consultant and the contractor</strong>, and it must describe:</p>"
+            "<ul>"
+            "<li>the <strong>works executed</strong> in that phase;</li>"
+            "<li>the <strong>inspection results</strong>;</li>"
+            "<li>any <strong>corrective actions</strong> taken.</li>"
+            "</ul>"
+            "<p>The UPPC also says the circular raises documentation standards, with <strong>photographic evidence and visual "
+            "technical reports</strong> used to show that executed works conform to the approved plans.</p>"
+            "<p>In our experience, a report is easiest to approve when it lets a reviewer trace each statement back to "
+            "evidence. A practical structure is:</p>"
+            "<ol>"
+            "<li>Project details, permit reference and the phase being closed.</li>"
+            "<li>The approved drawings and specifications the work was checked against, with revision numbers.</li>"
+            "<li>A summary of the works executed, by discipline.</li>"
+            "<li>Inspection records, with dated photos taken before elements are covered up.</li>"
+            "<li>Any defects found, the corrective action and the re-inspection result.</li>"
+            "<li>The site-condition record made before the phase started.</li>"
+            "<li>Signatures and dates from both the consultant and the contractor.</li>"
+            "</ol>"
+            "<p>This structure is our recommendation, not an official template. Use any format the building control "
+            "authority or the Unified Permitting System requires.</p>"
+        ),
+    },
+    {
         "id": "joint-liability", "toc": "Joint liability", "eyebrow": "Joint liability",
         "headline": "Who is responsible if something goes wrong?", "illustration": "structural-evaluation",
         "body": (
@@ -120,6 +169,24 @@ SECTIONS = [
             "analysis suggests existing consultancy, construction and project management agreements may need updating so "
             "that reporting duties, sign-off and responsibilities match the circular.</li>"
             "</ul>"
+        ),
+    },
+    {
+        "id": "roles", "toc": "Owners, consultants, contractors", "eyebrow": "Who does what",
+        "headline": "What does the circular mean for owners, consultants and contractors?", "illustration": "villa",
+        "body": (
+            "<p><strong>Owners and developers.</strong> The UPPC calls on developers to review the circular and ensure full "
+            "compliance. Owners do not sign the phase reports, but they appoint the people who do. Ask your consultant how "
+            "they will notify, record and report each phase, and check that the contracts reflect those duties.</p>"
+            "<p><strong>Supervision consultants.</strong> The consultant monitors the work against the approved drawings, "
+            "specifications and building codes, co-signs each phase report and submits it through the Unified Permitting "
+            "System. Because the consultant is jointly liable with the contractor, regular site presence and a reliable "
+            "record of inspections are essential.</p>"
+            "<p><strong>Contractors.</strong> The contractor must document all works throughout execution, notify the "
+            "consultant before each major phase and record site conditions. The contractor also co-signs each report, so "
+            "site teams need to keep photos and records up to date as they go, not at the end of the phase.</p>"
+            "<p><strong>Buyers and tenants.</strong> The circular is aimed at project parties, but a well-documented build "
+            "gives later owners a clearer record of how the building was constructed and inspected.</p>"
         ),
     },
     {
@@ -146,6 +213,42 @@ SECTIONS = [
             "</ol>"
             "<p>Getting this right early avoids rework at the end of a phase and reduces the risk of findings during an "
             "unannounced inspection.</p>"
+        ),
+    },
+    {
+        "id": "mistakes", "toc": "Mistakes to avoid", "eyebrow": "Common mistakes",
+        "headline": "What are the common mistakes to avoid?", "illustration": "noc",
+        "body": (
+            "<ol>"
+            "<li><strong>Assuming every project qualifies for report-based closure.</strong> Only designated project "
+            "categories can use certified reports in place of phase closure permits.</li>"
+            "<li><strong>Skipping the notice before a phase.</strong> The contractor's formal notice and site-condition "
+            "record are part of the process, not an optional extra.</li>"
+            "<li><strong>Writing the report from memory.</strong> Reports should be built from dated photos and inspection "
+            "records collected during the phase.</li>"
+            "<li><strong>Reporting work that differs from the approved drawings.</strong> Unannounced site visits are used "
+            "to check that reports are accurate.</li>"
+            "<li><strong>Forgetting other authorities.</strong> Civil Defence and other external clearances still apply.</li>"
+            "<li><strong>Leaving old contracts unchanged.</strong> The circular covers ongoing projects, so agreements signed "
+            "earlier may not reflect the new reporting and liability position.</li>"
+            "</ol>"
+        ),
+    },
+    {
+        "id": "worked-example", "toc": "Worked example", "eyebrow": "Worked example",
+        "headline": "How might this work for a villa in Al Ain?", "illustration": "structural-evaluation",
+        "body": (
+            "<p>Consider a private villa under construction in Al Ain, with the frame complete and the MEP first fix about "
+            "to start. This is an illustration, not advice for a specific project.</p>"
+            "<p>Before the MEP phase begins, the contractor sends the supervision consultant a formal notice and records "
+            "the site conditions, with photos of the completed frame and openings. During the phase, the consultant "
+            "inspects the installations against the approved MEP drawings. A conduit route that differs from the drawings "
+            "is found, corrected and re-inspected, and the correction is recorded with photos.</p>"
+            "<p>At the end of the phase, the consultant and contractor prepare one report listing the works executed, the "
+            "inspection results and the corrective action, date and sign it, and the consultant submits it through the "
+            "Unified Permitting System. Whether the phase can close on that report alone depends on whether the project is "
+            "in a designated category. Any physical inspection required for that stage still takes place, and the project "
+            "can still receive an unannounced site visit.</p>"
         ),
     },
 ]
@@ -189,7 +292,7 @@ SOURCES = (
     'Urban Planning and Permits Centre press release on Circular No. 9 of 2026 (via Zawya, 13 October 2026)</a></li>'
     '<li><a href="https://galadarilaw.com/news/what-abu-dhabis-strategic-regulatory-updates-mean-for-construction-projects/" rel="noopener" target="_blank">'
     'Galadari Advocates &amp; Legal Consultants: What Abu Dhabi’s strategic regulatory updates mean for construction projects (November 2026)</a></li>'
-    '</ul><p><em>Last updated: 16 December 2026 · By the Al Ain Approval team, DAS and Partners Engineering Consultancy</em></p>'
+    '</ul><p><em>Last updated: 17 December 2026 · By the Al Ain Approval team, DAS and Partners Engineering Consultancy</em></p>'
 )
 SECTIONS[-1]["body"] += SOURCES
 
