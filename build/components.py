@@ -161,7 +161,7 @@ def trust_strip(p: Page) -> str:
     return f'<section class="trust-strip" id="trust" aria-label="Why clients work with us"><div class="container"><ul>{lis}</ul></div></section>'
 
 
-def service_cards(p: Page, items, cols: int = 3, variant: str = "illustrated") -> str:
+def service_cards(p: Page, items, cols: int = 3, variant: str = "illustrated", alt_fmt: str = "") -> str:
     cards = []
     for it in items:
         if isinstance(it, str):
@@ -172,7 +172,7 @@ def service_cards(p: Page, items, cols: int = 3, variant: str = "illustrated") -
         title, blurb = it["title"], it.get("blurb", "")
         if variant == "illustrated":
             cards.append(
-                f'<a class="card card-illustrated" href="{esc(href)}"{cat}>{illustration(p, it["illustration"])}'
+                f'<a class="card card-illustrated" href="{esc(href)}"{cat}>{illustration(p, it["illustration"], alt_fmt.format(title=title) if alt_fmt else "")}'
                 f'<div class="card__row"><h3>{title}</h3>{icon(p, ARROW, 20)}</div><p>{blurb}</p></a>')
         elif variant == "compact":
             cards.append(
@@ -281,7 +281,7 @@ def consult_form(p: Page, headline_html: str, intro: str, service: str, variant:
 def brand(p: Page, light: bool = False, size: int = 56) -> str:
     cls = "brand brand--light" if light else "brand"
     return (f'<a class="{cls}" href="{p.root}index.html">'
-            f'<img src="{p.root}images/brand/mark.png" alt="" width="{size}" height="{size}">'
+            f'<img src="{p.root}images/brand/mark.png" alt="Al Ain Approval logo" width="{size}" height="{size}">'
             f'<span class="brand__text"><span class="brand__name">AL AIN</span> <span class="brand__sub">APPROVAL</span>'
             f'<span class="visually-hidden"> – home</span></span></a>')
 

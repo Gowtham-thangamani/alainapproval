@@ -54,6 +54,20 @@ class Guides(unittest.TestCase):
                     if other is not g:
                         self.assertIn(f'href="{other["path"]}"', html)
 
+    def test_home_alt_and_nap(self):
+        html = self.read("index.html")
+        self.assertEqual(re.findall(r'<img[^>]*alt=""', html), [])
+        self.assertTrue(html.startswith("<!DOCTYPE html>") or "<title>Al Ain Approvals" in html)
+        self.assertIn("Al Ain Approvals", html)
+        self.assertIn("Al Ain Approval ", html)
+        tel = site.CONTACT["phone_tel"]
+        for page in ("index.html", "contact.html", "about.html"):
+            h = self.read(page)
+            self.assertIn(f"tel:{tel}", h, page)
+            ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)]
+            phones = {d.get("telephone") for d in ld if d.get("telephone")}
+            self.assertTrue(phones <= {tel}, (page, phones))
+
 
 if __name__ == "__main__":
     unittest.main()

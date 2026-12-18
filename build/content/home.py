@@ -71,13 +71,13 @@ def build():
     body.append(section(
         section_intro("Our expertise", headline("The right approvals.", "A smoother way forward."),
                       link=("View all services", "services.html"), p=p)
-        + '<div data-reveal>' + service_cards(p, EXPERTISE, cols=4, variant="illustrated") + "</div>",
+        + '<div data-reveal>' + service_cards(p, EXPERTISE, cols=4, variant="illustrated", alt_fmt="Illustration for {title} in Al Ain") + "</div>",
         tone="white", id="expertise"))
     body.append(section(
         section_intro("Engineering & design", headline("Design and approvals,", "moving together."),
                       "Specialised engineering and design services prepared to the standards the authorities expect.",
                       link=("See engineering services", "services.html#engineering"), p=p)
-        + '<div data-reveal>' + service_cards(p, site.ENGINEERING_SERVICES, cols=5, variant="illustrated") + "</div>",
+        + '<div data-reveal>' + service_cards(p, site.ENGINEERING_SERVICES, cols=5, variant="illustrated", alt_fmt="Illustration for {title}, an Al Ain Approval engineering service") + "</div>",
         tone="ivory", id="engineering"))
     body.append(section(
         process_steps(p, headline("A clear path to your next milestone."), STEPS, variant="row"),
