@@ -3,9 +3,9 @@ from .. import schema
 from ..components import (Page, button, cta_band, eyebrow, headline, hero, icon, illustration, photo, process_steps,
                           section, section_intro)
 
-TITLE = "About Al Ain Approval | Authority Approval Consultancy in Al Ain & Abu Dhabi"
-DESCRIPTION = ("Al Ain Approval is an authority approval consultancy in Al Ain and Abu Dhabi, part of the DAS and Partners "
-               "network. Local knowledge, clear direction and end-to-end support for permits, NOCs and engineering approvals.")
+TITLE = "About Al Ain Approval | Authority Approval Consultants"
+DESCRIPTION = ("Al Ain Approval is an authority approval consultancy for Al Ain and Abu Dhabi, part of the DAS and Partners "
+               "network. Permits, NOCs and engineering approvals.")
 
 STORY = [
     "Al Ain Approval was founded to make the authority approval process simpler, clearer and more efficient for "
@@ -13,7 +13,7 @@ STORY = [
     "deep local knowledge with practical engineering experience to support our clients from initial consultation "
     "through to final approval.",
     "What began as a consultancy focused on municipality permits has grown into a one-stop service covering Civil "
-    "Defense, environmental, traffic, utilities, telecom and NOC approvals, together with the engineering design work "
+    "Defence, environmental, traffic, utilities, telecom and NOC approvals, together with the engineering design work "
     "that sits behind them. Whether you are a developer, contractor, consultant or homeowner, we handle the paperwork "
     "and the coordination so you can focus on your project.",
 ]

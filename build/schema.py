@@ -46,7 +46,7 @@ def professional_service():
         "url": site.SITE_URL,
         "logo": LOGO,
         "image": DEFAULT_IMAGE,
-        "description": "Authority approval consultancy in Al Ain and Abu Dhabi: Municipality, Civil Defense, Environmental, Traffic & Transport, utilities and NOC approvals, plus engineering design services.",
+        "description": "Authority approval consultancy in Al Ain and Abu Dhabi: Municipality, Civil Defence, Environmental, Traffic & Transport, utilities and NOC approvals, plus engineering design services.",
         "telephone": site.CONTACT["phone_tel"],
         "email": site.CONTACT["email"],
         "address": _address(),

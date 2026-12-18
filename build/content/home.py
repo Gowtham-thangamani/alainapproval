@@ -3,9 +3,9 @@ from .. import schema, site
 from ..components import (Page, cta_band, eyebrow, headline, hero, process_steps, section, section_intro,
                           service_cards, trust_strip)
 
-TITLE = "Al Ain Approval Services | Municipality, Civil Defense & NOC Experts"
-DESCRIPTION = ("Al Ain Approval Services by DAS and Partners Engineering Consultancy — expert Al Ain Municipality, "
-               "Civil Defense, Environmental, Traffic & Utilities approvals. Expert NOC and permit support in Al Ain and Abu Dhabi.")
+TITLE = "Al Ain Approvals: Municipality, Civil Defence & NOC Experts"
+DESCRIPTION = ("Al Ain approvals consultant for building permits, Civil Defence (ADCD), AADC utilities and NOCs. "
+               "Call or WhatsApp to discuss your project in Al Ain.")
 
 
 def _card(slug, title=None, blurb=None):
@@ -21,7 +21,7 @@ def _card(slug, title=None, blurb=None):
 # The engineering services below use the catalogue entries as-is (same cards as services.html#engineering).
 EXPERTISE = [
     _card("municipality", blurb="Support for building, land and development-related approvals."),
-    _card("civil-defense", blurb="Assistance with civil defense requirements and submissions."),
+    _card("civil-defense", blurb="Assistance with civil defence requirements and submissions."),
     _card("environmental", blurb="Guidance for environmental clearances and related submissions."),
     _card("traffic", blurb="Coordination of road, access and traffic-related approvals."),
     _card("electricity-water", blurb="Support for power and water connection approvals."),
@@ -50,8 +50,8 @@ def build():
     body = []
     body.append(hero(
         p, "Authority approval specialists",
-        headline("Your project.<br>Our expertise.", "Approvals simplified.", tag="h1"),
-        "Expert guidance for permits, NOCs and engineering approvals in Al Ain and Abu Dhabi.",
+        headline("Al Ain approvals consultant:", "Municipality, Civil Defence &amp; NOC", tag="h1"),
+        "Your project. Our expertise. Approvals simplified. Expert guidance for permits, NOCs and engineering approvals in Al Ain and Abu Dhabi.",
         [("Discuss Your Project", "contact.html", "primary"), ("Explore Services", "services.html", "outline")],
         "al-ain-architecture", "Modern limestone architecture and a landscaped pool in Al Ain, with Jebel Hafeet behind",
         fact_card=("document", "From application to approval", "Clarity at every step"),

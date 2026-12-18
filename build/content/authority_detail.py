@@ -13,13 +13,13 @@ DETAIL = {
     },
     "civil-defense": {
         "paragraphs": [
-            "Fire safety and civil defense compliance are paramount considerations for any building or facility in the UAE. Al Ain Approval Services provides expert assistance in obtaining civil defense approvals from the Abu Dhabi Civil Defense Authority. Our services encompass fire safety system designs, fire protection drawings, safety equipment specifications, emergency evacuation plans, and fire safety certificates for buildings of all types and sizes.",
-            "The Civil Defense Authority in the UAE enforces strict fire safety codes and regulations designed to protect lives and property. All buildings, whether residential, commercial, industrial, or institutional, must comply with these regulations before obtaining occupancy permits. Our team of fire safety experts possesses in-depth knowledge of UAE fire codes, international fire safety standards, and civil defense requirements, enabling us to guide your projects through the approval process efficiently.",
-            "We work closely with fire safety engineers, architects, and contractors to ensure that fire protection systems are designed and installed in accordance with all applicable codes and standards. Our comprehensive civil defense approval services include initial design reviews, drawing submissions, coordination with civil defense officers, site inspection assistance, and obtaining final fire safety certificates. We handle projects ranging from small retail outlets to large commercial complexes, industrial facilities, and high-rise buildings.",
+            "Fire safety and civil defence compliance are paramount considerations for any building or facility in the UAE. Al Ain Approval Services provides expert assistance in obtaining civil defence approvals from the Abu Dhabi Civil Defence Authority. Our services encompass fire safety system designs, fire protection drawings, safety equipment specifications, emergency evacuation plans, and fire safety certificates for buildings of all types and sizes.",
+            "The Civil Defence Authority in the UAE enforces strict fire safety codes and regulations designed to protect lives and property. All buildings, whether residential, commercial, industrial, or institutional, must comply with these regulations before obtaining occupancy permits. Our team of fire safety experts possesses in-depth knowledge of UAE fire codes, international fire safety standards, and civil defence requirements, enabling us to guide your projects through the approval process efficiently.",
+            "We work closely with fire safety engineers, architects, and contractors to ensure that fire protection systems are designed and installed in accordance with all applicable codes and standards. Our comprehensive civil defence approval services include initial design reviews, drawing submissions, coordination with civil defence officers, site inspection assistance, and obtaining final fire safety certificates. We handle projects ranging from small retail outlets to large commercial complexes, industrial facilities, and high-rise buildings.",
         ],
         "includes": ["Fire Safety System Design Approval", "Fire Protection Drawing Submissions", "Fire Safety Equipment Specifications",
                      "Emergency Evacuation Plans", "Fire Safety Certificates", "Fire Alarm System Approvals", "Sprinkler System Approvals",
-                     "Civil Defense Final Inspection"],
+                     "Civil Defence Final Inspection"],
     },
     "environmental": {
         "paragraphs": [
@@ -102,11 +102,11 @@ DETAIL = {
     },
     "noc": {
         "paragraphs": [
-            "No Objection Certificates (NOCs) are required from various government authorities at different stages of development projects in the UAE. Al Ain Approval Services provides comprehensive NOC services, obtaining clearances from all relevant authorities including municipalities, civil defense, environmental agencies, utility providers, transport authorities, and other government departments. We coordinate multiple NOC applications to ensure efficient project approvals.",
+            "No Objection Certificates (NOCs) are required from various government authorities at different stages of development projects in the UAE. Al Ain Approval Services provides comprehensive NOC services, obtaining clearances from all relevant authorities including municipalities, civil defence, environmental agencies, utility providers, transport authorities, and other government departments. We coordinate multiple NOC applications to ensure efficient project approvals.",
             "The UAE's regulatory framework requires NOCs from multiple authorities before permits can be issued or activities can proceed. Each authority has specific requirements, documentation needs, and processing timelines. Managing NOC applications across multiple authorities can be time-consuming and complex, particularly when authorities have interdependent requirements. Delays in obtaining NOCs can cascade through the entire project timeline, affecting subsequent approvals and construction schedules.",
             "Our NOC specialists are experts in managing multi-authority approval processes efficiently. We identify all NOCs required for your specific project, prepare tailored applications for each authority, coordinate submissions to optimize processing sequences, and track progress until all clearances are obtained. Our systematic approach and experience with each authority’s requirements help us keep submissions moving and resolve issues quickly. Al Ain Approval Services ensures your projects have all necessary NOCs in place, enabling smooth progress through subsequent approval stages.",
         ],
-        "includes": ["Municipality NOC", "Civil Defense NOC", "Environmental NOC", "Utility Provider NOCs", "Transport Authority NOC",
+        "includes": ["Municipality NOC", "Civil Defence NOC", "Environmental NOC", "Utility Provider NOCs", "Transport Authority NOC",
                      "Aviation Authority NOC", "Heritage Authority NOC", "Multi-Authority Coordination"],
     },
 }

@@ -95,7 +95,7 @@ def _eng(slug, title, blurb, illustration, icon):
 
 AUTHORITY_SERVICES = [
     _auth("municipality", "Municipality Approvals", "Building, land and development-related approvals.", "municipality", "municipality"),
-    _auth("civil-defense", "Civil Defense Approvals", "Civil defense requirements and submissions.", "civil-defense", "fire"),
+    _auth("civil-defense", "Civil Defence Approvals", "Civil defence requirements and submissions.", "civil-defense", "fire"),
     _auth("environmental", "Environmental Approvals", "Environmental clearances and related submissions.", "environmental", "leaf"),
     _auth("traffic", "Traffic & Transport Approvals", "Roads, access, traffic and transportation-related approvals.", "traffic-transport", "road"),
     _auth("electricity-water", "Electricity & Water Approvals", "Power and water connection approvals.", "electricity-water", "electricity"),

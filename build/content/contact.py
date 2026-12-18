@@ -4,13 +4,13 @@ from urllib.parse import quote_plus
 from .. import schema, site
 from ..components import (Page, button, cta_band, esc, eyebrow, faq, headline, hero, icon, illustration, section)
 
-TITLE = "Contact Us | Al Ain Approval Services - Get Expert Consultation Today"
-DESCRIPTION = ("Contact Al Ain Approval for Municipality, Civil Defense & NOC approvals. Abu Dhabi office: +971 2 546 4741. "
-               "Mobile/WhatsApp: +971 50 351 2542. Email info@alainapproval.com.")
+TITLE = "Contact Al Ain Approval | Approval Consultation in Al Ain"
+DESCRIPTION = ("Contact Al Ain Approval for Municipality, Civil Defence & NOC approvals. Abu Dhabi office: +971 2 546 4741. "
+               "Mobile/WhatsApp: +971 50 351 2542.")
 
 FAQ = [
     ("What types of approvals do you handle?",
-     "Municipality, Civil Defense, environmental, traffic and transport, electricity and water, sewerage, urban planning, "
+     "Municipality, Civil Defence, environmental, traffic and transport, electricity and water, sewerage, urban planning, "
      "utilities, telecom and construction permits, plus NOCs from the relevant authorities. We also provide the "
      "engineering design services that support those approvals."),
     ("Do you work on projects in both Abu Dhabi and Al Ain?",
@@ -96,7 +96,7 @@ def build():
         body_class="page-contact",
     )
     body = [hero(
-        p, "Contact us", headline("Let’s talk about", "your project.", tag="h1"),
+        p, "Contact us", headline("Contact Al Ain Approval", "for an approval consultation.", tag="h1"),
         "Get expert guidance for authority approvals, permits and compliance in Al Ain and Abu Dhabi.",
         [], "abu-dhabi-skyline", "Abu Dhabi waterfront skyline with a palm-lined promenade", meta=contact_tiles(p),
     )]

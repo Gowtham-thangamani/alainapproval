@@ -6,9 +6,9 @@ from ..components import (Page, button, cta_band, esc, faq, headline, hero, icon
                           section_intro, service_cards)
 from .authority_detail import DETAIL
 
-TITLE = "Our Services | Al Ain Approval Services - Municipality, Civil Defense & NOC Experts"
-DESCRIPTION = ("Full authority approval services: Municipality, Civil Defense, Environmental, Traffic NOC, Utilities & "
-               "Construction permits in Al Ain and Abu Dhabi, plus engineering design and infrastructure services.")
+TITLE = "Al Ain Approval Services: Municipality, Civil Defence & NOC"
+DESCRIPTION = ("Al Ain Municipality, Civil Defence, AADC, ITC and NOC approvals handled end to end by an approval consultant. "
+               "Request a quote for your project.")
 
 STEPS = [
     {"icon": "chat", "title": "Consultation", "text": "Understand your project and requirements."},
@@ -20,7 +20,7 @@ STEPS = [
 FAQ = [
     ("Which authorities do you handle approvals with?",
      "We handle all major authority approvals in Al Ain and across the Abu Dhabi emirate, including Al Ain City "
-     "Municipality permits, Civil Defense (fire safety) certificates, AADC electricity and water connections, IDAS "
+     "Municipality permits, Civil Defence (fire safety) certificates, AADC electricity and water connections, IDAS "
      "infrastructure design approval, NOC services, and engineering design services such as villa, building, parking, "
      "district cooling and pipeline design."),
     ("Do you also provide engineering design services?",
@@ -29,7 +29,7 @@ FAQ = [
      "the standards the authorities expect, so design and approval move together."),
     ("How long does the approval process take?",
      "Timelines depend on the approval type, the authority and how complete the submission is. Simple NOCs are usually "
-     "quicker than building permits or Civil Defense certificates, which pass through technical review. We give you a "
+     "quicker than building permits or Civil Defence certificates, which pass through technical review. We give you a "
      "realistic estimate at the initial consultation and keep you updated at each stage."),
     ("Can you support both residential and commercial projects?",
      "Yes. We work on villas and residential buildings as well as commercial, industrial, mixed-use and infrastructure "
@@ -74,7 +74,7 @@ def build():
         body_class="page-services",
     )
     body = [hero(
-        p, "Our services", headline("Every approval.", "One expert team.", tag="h1"),
+        p, "Our services", headline("Authority approval services", "in Al Ain.", tag="h1"),
         "End-to-end support for government approvals, engineering design and infrastructure across Al Ain and Abu Dhabi.",
         [], "municipal-architecture", "Contemporary civic building in Al Ain with shaded arches and palm-lined entry",
     )]
