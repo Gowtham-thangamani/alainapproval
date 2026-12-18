@@ -5,6 +5,7 @@ from .. import schema, site
 from ..components import (Page, button, cta_band, esc, faq, headline, hero, icon, illustration, process_steps, section,
                           section_intro, service_cards)
 from .authority_detail import DETAIL
+from .guides import GUIDES
 
 TITLE = "Al Ain Approval Services: Municipality, Civil Defence & NOC"
 DESCRIPTION = ("Al Ain Municipality, Civil Defence, AADC, ITC and NOC approvals handled end to end by an approval consultant. "
@@ -106,6 +107,13 @@ def build():
     body[-1] = body[-1].replace('<section class="section tone-white directory-section" id="engineering">',
                                 '<section class="section tone-white directory-section" id="engineering" data-filter-section="engineering">')
     body.append("</div>")
+
+    guide_cards = [dict(title=g["crumb"], blurb=g["card"], icon="documents", href=g["path"]) for g in GUIDES]
+    body.append(section(
+        section_intro("Al Ain approval guides", headline("Dedicated guides for each Al Ain authority."),
+                      "Read how each approval works in Al Ain, what to prepare and how we can help.", p=p)
+        + service_cards(p, guide_cards, cols=4, variant="icon"),
+        tone="ivory", id="guides"))
 
     body.append(section(process_steps(p, headline("A clear path to your next milestone."), STEPS), tone="ivory", id="process"))
     body.append(section(

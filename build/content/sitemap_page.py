@@ -2,6 +2,7 @@
 from .. import schema, site
 from ..components import Page, cta_band, headline, hero, icon, illustration, photo, section
 from .articles import by_date
+from .guides import GUIDES
 
 TITLE = "Sitemap | Al Ain Approval"
 DESCRIPTION = "Every page on alainapproval.com: services, engineering design, insights, policies and contact details."
@@ -17,12 +18,13 @@ def build():
              schema=[schema.breadcrumbs([("Home", "index.html"), ("Sitemap", "sitemap.html")])], body_class="page-sitemap")
     main_pages = [(label, href) for label, href in site.NAV]
     authority = [(s["title"], s["href"]) for s in site.AUTHORITY_SERVICES]
+    guides = [(g["crumb"], g["path"]) for g in GUIDES]
     engineering = [(s["title"], s["href"]) for s in site.ENGINEERING_SERVICES]
     resources = [(a["headline_plain"], a["path"]) for a in by_date()] + [("Privacy Policy", "privacy.html"), ("Terms of Service", "terms.html")]
 
     groups = (
         f'<div class="sitemap-group">{icon(p, "building", 44)}{headline("Main pages")}{link_list(p, main_pages)}</div>'
-        f'<div class="sitemap-group">{illustration(p, "municipality")}{headline("Authority approvals")}{link_list(p, authority)}</div>'
+        f'<div class="sitemap-group">{illustration(p, "municipality")}{headline("Authority approvals")}{link_list(p, authority + guides)}</div>'
         f'<div class="sitemap-group">{illustration(p, "utilities")}{headline("Engineering &amp;<br>infrastructure")}{link_list(p, engineering)}</div>')
     bottom = (f'<div class="sitemap-bottom"><div class="sitemap-group">{icon(p, "documents", 44)}{headline("Resources")}{link_list(p, resources)}</div>'
               f'<div class="bleed-right">{photo(p, "courtyard-architecture", "Limestone courtyard with a perforated shade canopy and palms", sizes="(min-width:1024px) 60vw, 100vw")}</div></div>')

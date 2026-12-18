@@ -11,7 +11,10 @@ from build.tests.test_articles import ARTICLES
 
 REPO = Path(__file__).resolve().parents[2]
 ENGINEERING = [s["href"] for s in site.ENGINEERING_SERVICES]
-PUBLIC = ["/", "about.html", "services.html", "blog.html", "contact.html", "privacy.html", "terms.html", "sitemap.html"] + ENGINEERING + ARTICLES
+GUIDE_PAGES = ["al-ain-city-municipality-approval.html", "adcd-approval-al-ain.html", "aadc-noc-al-ain.html",
+               "tamm-building-permit-al-ain.html", "itc-traffic-approval-al-ain.html", "villa-permit-al-ain.html",
+               "completion-certificate-al-ain.html"]
+PUBLIC = ["/", "about.html", "services.html", "blog.html", "contact.html", "privacy.html", "terms.html", "sitemap.html"] + ENGINEERING + GUIDE_PAGES + ARTICLES
 
 
 class LegalAndSitemap(unittest.TestCase):
@@ -80,6 +83,8 @@ class LegalAndSitemap(unittest.TestCase):
         self.assertIn("Monday", llms)
         self.assertNotIn("Saturday", llms)
         self.assertIn("sitemap.html", llms)
+        for g in GUIDE_PAGES:
+            self.assertIn(f"{site.SITE_URL}/{g}", llms)
 
 
 if __name__ == "__main__":

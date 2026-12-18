@@ -34,6 +34,7 @@ PAGE_MODULES: list[str] = [
     "build.content.services.villa",
     "build.content.services.building",
     "build.content.services.structural",
+    "build.content.guides",
     "build.content.articles",
     "build.content.insights",
     "build.content.legal",

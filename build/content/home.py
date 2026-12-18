@@ -1,6 +1,7 @@
 """Home page — reference 01-home."""
 from .. import schema, site
-from ..components import (Page, cta_band, eyebrow, headline, hero, process_steps, section, section_intro,
+from .guides import GUIDES
+from ..components import (Page, cta_band, eyebrow, headline, hero, icon, process_steps, section, section_intro,
                           service_cards, trust_strip)
 
 TITLE = "Al Ain Approvals: Municipality, Civil Defence & NOC Experts"
@@ -57,6 +58,16 @@ def build():
         fact_card=("document", "From application to approval", "Clarity at every step"),
     ))
     body.append(trust_strip(p))
+    guide_items = "".join(
+        f'<li>{icon(p, "check-circle", 22)}<span><a href="{g["path"]}">{g["crumb"]}</a></span></li>' for g in GUIDES)
+    body.append(section(
+        '<div>' + eyebrow("Al Ain Approval") + headline("Your Al Ain approvals consultant.")
+        + '<p class="section-text">Al Ain Approval is an authority approval consultancy for Al Ain and Abu Dhabi, part of the '
+          'DAS and Partners Engineering Consultancy network. If you are looking for Al Ain approvals for a villa, a commercial '
+          'building or an industrial site, we prepare the drawings and documents, submit them and follow up with the '
+          'authorities.</p>'
+          '<p class="section-text">Each Al Ain approval has its own route. Start with the guide that matches your project:</p>'
+          f'<ul class="checklist">{guide_items}</ul></div>', tone="ivory", id="al-ain-approvals", cls="section--tight"))
     body.append(section(
         section_intro("Our expertise", headline("The right approvals.", "A smoother way forward."),
                       link=("View all services", "services.html"), p=p)
