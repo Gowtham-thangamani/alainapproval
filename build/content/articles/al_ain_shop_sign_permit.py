@@ -18,9 +18,9 @@ META = register({
     "category": "Municipality", "category_slug": "municipality",
     "date": "2026-12-22", "read_minutes": 11,
     "hero_photo": "al-ain-shop-sign-permit",
-    "hero_alt": "Al Ain shop sign permit - raised 3D letters on a white fascia sign panel above a shopfront",
+    "hero_alt": "Al Ain shop sign permit - illuminated Arabic shop signs on a shopfront at night",
     "card_photo": "al-ain-shop-sign-permit",
-    "card_alt": "Fascia shop sign with raised 3D letters representing an Al Ain shop sign permit",
+    "card_alt": "Illuminated Arabic shopfront signs representing an Al Ain shop sign permit",
 })
 
 SECTIONS = [
