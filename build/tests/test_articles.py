@@ -9,6 +9,7 @@ from build.tests.test_build import FORBIDDEN_CLAIMS
 
 REPO = Path(__file__).resolve().parents[2]
 ARTICLES = [
+    "blog/al-ain-shop-sign-permit-guide.html",
     "blog/al-ain-livestock-farm-permit-guide.html",
     "blog/al-ain-ramadan-tent-permit-2027-guide.html",
     "blog/al-ain-urban-plan-2040-guide.html",
