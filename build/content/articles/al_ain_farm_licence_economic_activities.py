@@ -18,9 +18,9 @@ META = register({
     "category": "Licensing", "category_slug": "licensing",
     "date": "2026-12-25", "read_minutes": 11,
     "hero_photo": "al-ain-farm-licence-economic-activities",
-    "hero_alt": "Farm licence Al Ain - rows of vegetable crops on an oasis farm with a shade structure and visitor seating under desert cliffs",
+    "hero_alt": "Farm licence Al Ain - irrigated crop basins on a flat farm with a line of date palms behind",
     "card_photo": "al-ain-farm-licence-economic-activities",
-    "card_alt": "Oasis farm with vegetable rows and a visitor shade area representing a farm licence in Al Ain",
+    "card_alt": "Irrigated crop basins and date palms on a farm, representing a farm licence in Al Ain",
 })
 
 TH = '<th style="background:#fff;color:#1f1f1f">'
